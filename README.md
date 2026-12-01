@@ -7,7 +7,7 @@ A simple F-Droid repository with the AcreetionOS Android apps.
 In the F-Droid app: Settings -> Repositories -> + and add:
 
 ```
-https://spivanatalie64.github.io/acreetion-fdroid-repo/repo
+https://fdroid.acreetionos.org/repo
 ```
 
 ## A note on these apps
