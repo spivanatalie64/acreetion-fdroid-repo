@@ -1,0 +1,10 @@
+Categories:
+  - Internet
+License: Unknown
+Name: Postdrip
+Summary: Client for the Postdrip post scheduler
+Description: |-
+  Postdrip is a small client for the owner's own Postdrip scheduling tool,
+  which queues and publishes posts on a schedule.
+
+  These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

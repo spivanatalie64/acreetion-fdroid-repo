@@ -1,0 +1,6 @@
+keystore.p12
+config.yml
+tmp/
+logs/
+repo/status/
+*.log

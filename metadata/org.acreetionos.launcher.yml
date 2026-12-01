@@ -1,0 +1,10 @@
+Categories:
+  - Theming
+License: Apache-2.0
+Name: Acreetion Launcher
+Summary: The AcreetionOS home screen launcher
+Description: |-
+  Acreetion Launcher is the home screen launcher built for AcreetionOS,
+  based on the LineageOS Trebuchet launcher.
+
+  These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

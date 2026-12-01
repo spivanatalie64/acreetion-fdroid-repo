@@ -1,0 +1,10 @@
+Categories:
+  - System
+License: Unknown
+Name: Acreetion TTY
+Summary: Terminal watcher for build logs, part of the Acreetion suite
+Description: |-
+  Acreetion TTY is the terminal app of the Acreetion suite. It watches build
+  sessions and logs from the owner's own machines.
+
+  These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

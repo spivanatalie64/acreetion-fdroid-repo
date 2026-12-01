@@ -1,0 +1,11 @@
+Categories:
+  - System
+License: Unknown
+Name: Acreetion Adapter
+Summary: Accessibility adapter for remote viewing and control of the phone
+Description: |-
+  The Acreetion Adapter is an accessibility service with a small local HTTP
+  interface that exposes the phone's UI tree and input (tap, type, keys) to
+  authorized tooling on the owner's own network.
+
+  These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.
