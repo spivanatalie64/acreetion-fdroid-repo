@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acreetion Apps -- the AcreetionOS F-Droid Repo</title>
+<meta name="description" content="The Acreetion suite: Google-free Android apps for files, docs, contacts, calendar, photos, phone, messages and video. Free forever. No accounts, no tracking, no ads.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#151b24; --panel2:#1a222d; --line:#2a3442;
+    --text:#e8eef4; --muted:#9db0c1; --accent:#57c785; --accent2:#4aa8ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;line-height:1.55}
+  a{color:var(--accent2)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 30px;text-align:center}
+  .logo{font-size:15px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-size:46px;margin:0 0 12px;line-height:1.1}
+  .tag{font-size:19px;color:var(--muted);max-width:640px;margin:0 auto}
+  .repo-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin:36px auto;max-width:760px}
+  .repo-box h2{margin:0 0 6px;font-size:22px}
+  .repo-box p{color:var(--muted);margin:6px 0}
+  .addr{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0a0e13;border:1px solid var(--line);
+    border-radius:8px;padding:12px 14px;font-size:16px;word-break:break-all;color:var(--accent)}
+  .fp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;color:var(--muted)}
+  .steps{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+  .steps li{margin:4px 0}
+  .note{border-left:4px solid var(--accent);background:var(--panel2);border-radius:0 10px 10px 0;
+    padding:16px 20px;margin:30px auto;max-width:760px;color:var(--text)}
+  .note p{margin:6px 0}
+  h2.section{font-size:28px;margin:52px 0 6px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h3{margin:0 0 2px;font-size:19px}
+  .ver{color:var(--accent);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .card p{color:var(--muted);margin:8px 0 0;font-size:15px}
+  .replaces{margin-top:10px;font-size:13px;color:var(--muted)}
+  .replaces b{color:var(--text);font-weight:600}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 10px}
+  .principle{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .principle h3{margin:0 0 6px;font-size:17px}
+  .principle p{margin:0;color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 44px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="logo">AcreetionOS</p>
+    <h1>Acreetion Apps</h1>
+    <p class="tag">A full suite of Android apps that replace the Google ones -- files, docs,
+    contacts, calendar, photos, phone, messages and video -- with no Google Mobile Services,
+    no account, and no tracking. Distributed through our own F-Droid repository.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="repo-box">
+    <h2>Add the repo to F-Droid</h2>
+    <p>In the F-Droid app: <b>Settings &rarr; Repositories &rarr; +</b>, then add this address:</p>
+    <p class="addr">https://fdroid.acreetionos.org/repo</p>
+    <p>Fingerprint (SHA-256):</p>
+    <p class="fp">B9:DA:C1:88:FB:C9:09:5D:28:86:55:6A:FB:54:B1:4E:DF:77:EB:B3:2E:6C:63:D1:05:BD:6D:43:EB:79:25:A5</p>
+    <ol class="steps">
+      <li>Install the F-Droid app if you don't have it (f-droid.org).</li>
+      <li>Add the address above as a new repository.</li>
+      <li>Pull to refresh, then search "Acreetion" -- all 15 apps are there.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <p><b>A note on these apps, from the README:</b></p>
+    <p>These apps weren't originally designed for other people -- they were built for one
+    person, for her own phone and her own server, as personal replacements for the stock
+    Google apps (to get off Google Mobile Services tracking). They were made public
+    because people asked. You're welcome to use them anyway -- just know they were built
+    for one person's setup, so some of them expect her server, her accounts, or the
+    AcreetionServices companion app to be installed.</p>
+  </div>
+
+  <h2 class="section">The suite</h2>
+  <p class="sub">Every Google app on a stock phone, answered by one of ours.</p>
+
+  <div class="grid">
+    <div class="card"><h3>Acreetion Cloud</h3><span class="ver">v1.5</span>
+      <p>Files client for your own cloud.</p>
+      <p class="replaces">Replaces <b>Google Drive / Files</b></p></div>
+    <div class="card"><h3>Acreetion Docs</h3><span class="ver">v1.2</span>
+      <p>Personal documents, on your own server.</p>
+      <p class="replaces">Replaces <b>Google Docs</b></p></div>
+    <div class="card"><h3>Acreetion Contacts</h3><span class="ver">v1.2</span>
+      <p>Personal contacts that stay yours.</p>
+      <p class="replaces">Replaces <b>Google Contacts</b></p></div>
+    <div class="card"><h3>Acreetion Calendar</h3><span class="ver">v1.2</span>
+      <p>A personal calendar with no account attached.</p>
+      <p class="replaces">Replaces <b>Google Calendar</b></p></div>
+    <div class="card"><h3>Acreetion Photos</h3><span class="ver">v1.1</span>
+      <p>Your photo gallery, on your own storage.</p>
+      <p class="replaces">Replaces <b>Google Photos</b></p></div>
+    <div class="card"><h3>Acreetion Phone</h3><span class="ver">v2.0</span>
+      <p>A dialer that just makes calls.</p>
+      <p class="replaces">Replaces <b>Google Phone</b></p></div>
+    <div class="card"><h3>Acreetion Messages</h3><span class="ver">v1.0</span>
+      <p>Personal messaging, no middleman.</p>
+      <p class="replaces">Replaces <b>Google Messages</b></p></div>
+    <div class="card"><h3>Acreetion Tube</h3><span class="ver">v1.0</span>
+      <p>A personal video app.</p>
+      <p class="replaces">Replaces <b>YouTube</b></p></div>
+    <div class="card"><h3>Acreetion Watch</h3><span class="ver">v1.5</span>
+      <p>Watch your videos, your way.</p>
+      <p class="replaces">Replaces <b>YouTube</b></p></div>
+    <div class="card"><h3>AcreetionServices</h3><span class="ver">v1.1</span>
+      <p>The background companion service the suite runs on -- credentials and sync in one
+      place, on the device.</p>
+      <p class="replaces">Does the suite-side job of <b>Google Play services</b></p></div>
+    <div class="card"><h3>Acreetion Launcher</h3><span class="ver">v1.0</span>
+      <p>The AcreetionOS home screen launcher.</p>
+      <p class="replaces">Replaces <b>Pixel Launcher</b></p></div>
+    <div class="card"><h3>Acreetion TTY</h3><span class="ver">v1.0</span>
+      <p>A terminal watcher for following build logs from the phone.</p></div>
+    <div class="card"><h3>Acreetion Adapter</h3><span class="ver">v2.0</span>
+      <p>An accessibility adapter for remote viewing and control of the phone.</p></div>
+    <div class="card"><h3>Acreetion Viewer</h3><span class="ver">v1.0</span>
+      <p>A 3D model viewer.</p></div>
+    <div class="card"><h3>Postdrip</h3><span class="ver">v0.1.0</span>
+      <p>The client for Postdrip, our own post scheduler.</p></div>
+  </div>
+
+  <h2 class="section">How this project works</h2>
+  <div class="principles">
+    <div class="principle"><h3>Free, forever</h3>
+      <p>AcreetionOS never asks for money and never will. The apps are free, with no ads
+      and no paid tiers.</p></div>
+    <div class="principle"><h3>No data taken</h3>
+      <p>The suite exists to get off Google Mobile Services tracking. Your files, photos
+      and messages live on your own server and your own phone -- not ours.</p></div>
+    <div class="principle"><h3>Open distribution</h3>
+      <p>The repo is a standard F-Droid repository served from GitHub Pages. Add it,
+      verify the fingerprint, and install like any other repo.</p></div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Part of <a href="https://acreetionos.org">AcreetionOS</a> -- Arch Linux with a safety buffer.</span>
+    <span>Repo source: <a href="https://github.com/spivanatalie64/acreetion-fdroid-repo">github.com/spivanatalie64/acreetion-fdroid-repo</a></span>
+  </div>
+</footer>
+</body>
+</html>
