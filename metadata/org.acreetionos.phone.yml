@@ -4,8 +4,10 @@ License: Unknown
 Name: Acreetion Phone
 Summary: Personal dialer, part of the Acreetion suite
 Description: |-
-  Acreetion Phone is the dialer app of the Acreetion suite -- a set of
-  personal replacements for the stock Google apps, built to run without
-  Google Mobile Services.
+  Acreetion Phone replaces the Google Phone dialer. It is a simple dialer: a keypad, your contacts, and your recent calls.
+
+  How it works: contacts and the call log are read from the phone's own contacts and call-log storage -- the same on-device lists every dialer uses. When you dial, the app hands the number to Android's telecom system, which places the call and shows the in-call screen. The app itself has no INTERNET permission and no accounts, so nothing about your calls or contacts can leave the phone.
+
+  Honest limits: it places outgoing calls only. Answering, hanging up and everything on the in-call screen belong to the system phone app, not this one. There is no contacts editing, no voicemail playback and no call blocking.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

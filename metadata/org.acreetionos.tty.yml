@@ -4,7 +4,10 @@ License: Unknown
 Name: Acreetion TTY
 Summary: Terminal watcher for build logs, part of the Acreetion suite
 Description: |-
-  Acreetion TTY is the terminal app of the Acreetion suite. It watches build
-  sessions and logs from the owner's own machines.
+  Acreetion TTY is a small terminal watcher. It lets you follow a live terminal session -- for example a build running in tmux on your own computer or server -- from the phone.
+
+  How it works: it connects to your machine over SSH (the encrypted protocol every Linux server speaks), with the host, user and password you enter. It lists your tmux windows, then re-reads the visible text of the pane you picked every couple of seconds and shows it in a plain monospace view. That is the whole trick: the session lives on your machine, and the phone just keeps asking what is on its screen.
+
+  Honest limits: it is a watcher, not a terminal -- you cannot type into the session or run commands from it. It uses password sign-in only, and it does not verify the server's host key, so it is meant for your own machines on networks you trust.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

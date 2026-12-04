@@ -4,8 +4,12 @@ License: Unknown
 Name: Acreetion Contacts
 Summary: Personal contacts, part of the Acreetion suite
 Description: |-
-  Acreetion Contacts is the contacts app of the Acreetion suite -- a set of
-  personal replacements for the stock Google apps, built to run against the
-  owner's own server instead of Google Mobile Services.
+  Acreetion Contacts replaces Google Contacts. It reads your address books from your own Nextcloud server and, if you connect it, from Google -- with no Google Play services.
+
+  How it works: Nextcloud contacts come over CardDAV, the open contacts protocol -- the app discovers your address books on the server, downloads each contact card (vCard) and parses it on the phone. Google contacts are read with the Google People API over plain HTTPS. The two sources are shown in separate tabs, not merged. Tapping call, text or email hands off to your phone, SMS or mail app.
+
+  Sign-in is handled once by the AcreetionServices companion app, which holds the accounts and hands over data through a connection that never leaves the phone (127.0.0.1). Without the companion, the app can sign in by itself.
+
+  Honest limits: the app is read-only -- it cannot create, edit or delete contacts, and nothing is written into the phone's own contacts store. The vCard reader covers names, organizations, phone numbers and emails; addresses, photos and notes in a card are not shown.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

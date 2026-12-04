@@ -4,6 +4,10 @@ License: Unknown
 Name: Acreetion Viewer
 Summary: 3D model viewer
 Description: |-
-  Acreetion Viewer is a small 3D model viewer.
+  Acreetion Viewer is a small 3D model viewer. It is not a Google replacement -- it is here because it is part of the family.
+
+  How it works: you open a model file from the phone's storage, and the app reads and renders it entirely on the device, with OpenGL. It understands GLB (binary glTF), STL (binary and text) and OBJ files: it parses the geometry itself, works out smooth shading where a file has none, and centres and scales the model to fit the screen. Drag to orbit, pinch to zoom.
+
+  The app has no permissions at all -- no INTERNET permission, no storage permission (files come through Android's document picker) -- so a model you open goes nowhere. Honest limits: no textures or materials, no animation, and very large models are limited by the phone's memory, since the whole file is loaded at once.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

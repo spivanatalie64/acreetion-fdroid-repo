@@ -4,8 +4,10 @@ License: Unknown
 Name: Acreetion Adapter
 Summary: Accessibility adapter for remote viewing and control of the phone
 Description: |-
-  The Acreetion Adapter is an accessibility service with a small local HTTP
-  interface that exposes the phone's UI tree and input (tap, type, keys) to
-  authorized tooling on the owner's own network.
+  The Acreetion Adapter lets the phone's owner see and control her own phone from her own tooling.
+
+  How it works: it is an Android accessibility service plus a small HTTP server that runs on the phone (ports 5900 and 8765) only when started from the app. Authorized tooling -- every request needs a secret token -- can ask for the phone's UI tree (the list of buttons, fields and text on screen, read through the accessibility service), a screenshot, or send input back: taps, swipes, typing and keys, sent as accessibility gestures. It can also run a command in Termux on the phone and return the result.
+
+  Nothing is recorded or stored by the adapter, and it does not start by itself after a reboot -- it only runs when it is started in the app. Honest limits: the connection is plain HTTP with one shared token, so it is meant for the owner's own network and her own tooling, not for exposure to the open internet. A caller with the token has full control of the phone, by design.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

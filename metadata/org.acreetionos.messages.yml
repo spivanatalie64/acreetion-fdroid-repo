@@ -4,8 +4,10 @@ License: Unknown
 Name: Acreetion Messages
 Summary: Personal messaging, part of the Acreetion suite
 Description: |-
-  Acreetion Messages is the messaging app of the Acreetion suite -- a set of
-  personal replacements for the stock Google apps, built to run without
-  Google Mobile Services.
+  Acreetion Messages replaces Google Messages with one app for SMS and three open chat networks -- and no RCS, on purpose.
+
+  How it works: text messages are read from, and sent through, the phone's own SMS store and radio, the standard Android way. On top of that are three chat clients written from scratch in the app: XMPP (the open Jabber protocol -- it connects directly to your XMPP server, upgrades to TLS with STARTTLS when the server offers it, and signs in with SASL), IRC (a direct socket connection to your IRC network, TLS by default), and Mattermost (your server's standard API, checked for new posts every few seconds). Chat goes straight from the phone to the servers you chose; there is no Acreetion server in the middle.
+
+  Honest limits: no RCS and no MMS -- Google and the carriers keep RCS behind their own systems, so this app does plain SMS plus the open networks instead. XMPP support is basic chat and contact lists: no OMEMO encryption, no chat history sync. The app is not the phone's default SMS app; it works alongside the system one.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

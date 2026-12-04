@@ -4,8 +4,10 @@ License: Unknown
 Name: Acreetion Tube
 Summary: Personal video app, part of the Acreetion suite
 Description: |-
-  Acreetion Tube is the video app of the Acreetion suite -- a set of
-  personal replacements for the stock Google apps, built to run without
-  Google Mobile Services.
+  Acreetion Tube replaces the YouTube app. It is YouTube and YouTube Music, the mobile websites, in a clean app shell of their own.
+
+  How it works: the app is a browser view pointed at YouTube's mobile web apps (m.youtube.com and music.youtube.com), with fullscreen video support. Videos play in the page, exactly as they do in a browser -- there is no YouTube app, no Google Play services and no separate player. Links to YouTube open inside; links to anywhere else are handed to your real browser. If you sign in, you sign in to YouTube's own page, and the session stays in the app's browser profile.
+
+  Honest limits, stated plainly: this one does talk to Google -- it is a window onto YouTube's own service, because there is no other YouTube library to show. What it removes is the app and its Play services machinery around the videos, not YouTube itself. (For a YouTube front end that keeps your browser away from Google entirely, see Acreetionious.) It has no downloads, no ad blocking and no background play.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

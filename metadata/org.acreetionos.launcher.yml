@@ -4,7 +4,14 @@ License: Apache-2.0
 Name: Acreetion Launcher
 Summary: The AcreetionOS home screen launcher
 Description: |-
-  Acreetion Launcher is the home screen launcher built for AcreetionOS,
-  based on the LineageOS Trebuchet launcher.
+  Acreetion Launcher is the AcreetionOS home screen -- the app Android hands your Home button to. It replaces Pixel Launcher and the Google search bar, and it is built from the LineageOS Trebuchet launcher (Launcher3, Apache-2.0) with the hard LineageOS dependencies removed, so it runs on ordinary Android 12 and up phones.
+
+  How it works: your home screen layout, folders and widgets are kept in the launcher's own database on the phone. There is no account and nothing to sign into.
+
+  At A Glance, without Google: the row at the top of the first home screen shows the live date, your next calendar event and your next alarm, all read from the phone itself -- the system clock, the on-device calendar and the alarm service. It refreshes when the time ticks or your calendar changes. There is no weather, deliberately: there is no on-device weather source that does not come from Google, and a weather web service would have to send your location off the phone.
+
+  App predictions that stay on the phone: with your permission (Usage Access), the drawer reads the system's own app-usage events from the last 7 days and scores each app by how often you open it, the time of day you tend to open it, and how recently -- all computed on the phone, with no storage of its own. Turn "App predictions" off in Settings and the row disappears and usage is never queried.
+
+  The strongest guarantee is structural: the app has no INTERNET permission at all, so it cannot send anything anywhere. No Google services, no analytics, no ads. Honest status: this build is build-verified and signature-verified, but has not yet been run on a device.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

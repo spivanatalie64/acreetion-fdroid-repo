@@ -4,8 +4,10 @@ License: Unknown
 Name: Acreetion Photos
 Summary: Personal photo gallery, part of the Acreetion suite
 Description: |-
-  Acreetion Photos is the gallery app of the Acreetion suite -- a set of
-  personal replacements for the stock Google apps, built to run against the
-  owner's own server instead of Google Mobile Services.
+  Acreetion Photos replaces Google Photos. Your library lives on your own Immich server; Google Photos is an optional second source for importing pictures out.
+
+  How it works: the main library is Immich, the self-hosted photo server -- the app browses, searches and uploads to it using Immich's own API, talking directly to the server you configure (photos go from the phone to your server, nowhere else). The Google side uses Google's official Picker: you pick photos in Google's own picker page, shown inside the app in a Mozilla Gecko browser view, and only the photos you picked are downloaded. Uploads to Google are one-way, of files you choose.
+
+  Sign-in details are kept in the app; Immich uses an API key from your Immich account. Honest limits: there is no on-device gallery -- the app does not read the phone's photo library and does not back anything up in the background. It has no albums, editing or sharing, and videos are not played back in the app yet.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

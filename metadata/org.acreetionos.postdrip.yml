@@ -4,7 +4,10 @@ License: Unknown
 Name: Postdrip
 Summary: Client for the Postdrip post scheduler
 Description: |-
-  Postdrip is a small client for the owner's own Postdrip scheduling tool,
-  which queues and publishes posts on a schedule.
+  Postdrip is the phone client for Natalie's own post scheduler -- a small self-hosted tool, not a social network and not a Google replacement.
+
+  How it works: all of the work happens on the server. The server keeps a queue of posts, generates draft posts from a list of topics and verified facts, and publishes on a schedule (posts go out spaced through the day, at most a set number per day). This app is a window into that queue: it talks to the server's API over your own connection (the server address and API token are entered in the app's Settings -- it ships unconfigured) to view, add and delete queued posts, add topics, and check status.
+
+  Nothing is posted from the phone itself, and the app does nothing in the background -- close it and it stops. Your post text and topics go only to the server you configured.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

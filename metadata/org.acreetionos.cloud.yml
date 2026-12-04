@@ -4,8 +4,12 @@ License: Unknown
 Name: Acreetion Cloud
 Summary: Files client for the owner's own cloud, part of the Acreetion suite
 Description: |-
-  Acreetion Cloud is the files app of the Acreetion suite -- a set of
-  personal replacements for the stock Google apps, built to run against the
-  owner's own server instead of Google Mobile Services.
+  Acreetion Cloud replaces Google Drive and Files. It is a files client for your own Nextcloud server, with Google Drive as a second backend if you connect it.
+
+  How it works: for Nextcloud it speaks WebDAV, the open file protocol -- listing folders, downloading, uploading, creating folders, moving and deleting files directly against your server (default: your own Nextcloud, and the address can be changed). For Drive it uses the Google Drive API over plain HTTPS -- no Google Play services. Files you download land in the app's own folder on the phone and open through the app's private file provider.
+
+  Sign-in is handled once by the AcreetionServices companion app, which holds the accounts and passes files and tokens through a connection that never leaves the phone (127.0.0.1). Without the companion, the app signs in by itself.
+
+  What leaves the phone goes only to the server you configured -- your Nextcloud, or Google if you connected Drive. There are no analytics, no ads and no third-party servers. Honest limits: whole files are loaded into memory to move them, so extremely large files are bounded by the phone's RAM, and Drive deletes are trash-only.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

@@ -4,8 +4,10 @@ License: Unknown
 Name: Acreetion Watch
 Summary: Personal video watching, part of the Acreetion suite
 Description: |-
-  Acreetion Watch is part of the Acreetion suite -- a set of personal
-  replacements for the stock Google apps, built to run without Google
-  Mobile Services.
+  Acreetion Watch is a remote screen viewer: it shows the screen of your own computer or server on the phone, so you can watch, for example, a desktop session or a build machine from the couch.
+
+  How it works: it speaks VNC (the RFB protocol), the long-standing open standard for remote screens. You give it a host, port and password; it connects, proves the password with VNC's challenge-response (the password itself is never sent), and then just receives pictures of the remote screen and draws them. Pinch to zoom, drag to look around, or pop the picture into a small floating window. A background service keeps the connection alive and reconnects if the network drops.
+
+  Honest limits: it is view-only by design -- the app contains no code to send mouse or keyboard input, so you can watch a machine but not drive it from here. VNC's own encryption is old-fashioned, so it is meant for your own network or a VPN, not the open internet.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.
