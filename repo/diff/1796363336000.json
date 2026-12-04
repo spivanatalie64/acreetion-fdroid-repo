@@ -1,0 +1,640 @@
+{
+  "repo": {
+    "timestamp": 1796367888000
+  },
+  "packages": {
+    "org.acreetionos.adapter": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.adapter.3.png",
+            "sha256": "efb7631ccd08ea30ec2a767db2998a4031745f2f4e20a7fe5efb626ae84d9391",
+            "size": 2645
+          }
+        }
+      },
+      "versions": {
+        "549e3bda45b641681570888072fb0b3ee33bb3288002f1f4d294094df027ef3b": null,
+        "b48de9460ae016f318f0df674491e02c668a94702f7c40f864d5658deebac999": {
+          "added": 1796142473000,
+          "file": {
+            "name": "/acreetion-adapter.apk",
+            "sha256": "b48de9460ae016f318f0df674491e02c668a94702f7c40f864d5658deebac999",
+            "size": 30993
+          },
+          "manifest": {
+            "versionName": "2.1",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "01b26bc370f2565bdf5a76e1df8b6b9d2230a69a6a3cb712196327cde1c71bcb"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "com.termux.permission.RUN_COMMAND"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.calendar": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.calendar.6.png",
+            "sha256": "0d660a3df9154d32f2a6f10a00869e44bc88d39858a023d6c427d100f3d6be6a",
+            "size": 2693
+          }
+        }
+      },
+      "versions": {
+        "41e3c66f9852de8f159682119d8131f287758bb519723e7ef26d93fc3679ff74": null,
+        "ea8f4e3360bd0b683cfbf8b40c1528c1c254003912389590d6cf26edd5f24bb6": {
+          "added": 1796142474000,
+          "file": {
+            "name": "/acreetion-calendar.apk",
+            "sha256": "ea8f4e3360bd0b683cfbf8b40c1528c1c254003912389590d6cf26edd5f24bb6",
+            "size": 38649
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.cloud": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.cloud.9.png",
+            "sha256": "4721bbe84237f1856aca78f9f4296af52b03fd5a815d0147b9f8257b5565e26b",
+            "size": 2358
+          }
+        }
+      },
+      "versions": {
+        "ad3cb876cbe470bb84ccc2e3effb9ed5f90b0607c51cd51aa107bab26dec8066": null,
+        "5ebde76c0fbcbbbe15d26aa2fed4f140c71e1d91e3b74e7d107cfc255aa10ec1": {
+          "added": 1796142475000,
+          "file": {
+            "name": "/acreetion-cloud.apk",
+            "sha256": "5ebde76c0fbcbbbe15d26aa2fed4f140c71e1d91e3b74e7d107cfc255aa10ec1",
+            "size": 52501
+          },
+          "manifest": {
+            "versionName": "1.8",
+            "versionCode": 9,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.contacts": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.contacts.6.png",
+            "sha256": "4a69ff12b4727e4510d8ae951a7eeb8436fa251907cc87adb98406bf06aeb298",
+            "size": 2605
+          }
+        }
+      },
+      "versions": {
+        "ceaa992399927a786b79b094621a7cd8de70850526c7360b4e4983ff8b0af69d": null,
+        "cb2cdfa73972284c1dff6b2edbcd0fc70a3298ac5c1286e77d3813dfe8eea218": {
+          "added": 1796142475000,
+          "file": {
+            "name": "/acreetion-contacts.apk",
+            "sha256": "cb2cdfa73972284c1dff6b2edbcd0fc70a3298ac5c1286e77d3813dfe8eea218",
+            "size": 38346
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.docs": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.docs.6.png",
+            "sha256": "3dae62143762ecca9ff1d090705eae61b69d7e0e09e1f246e8c360a7b579e634",
+            "size": 2242
+          }
+        }
+      },
+      "versions": {
+        "36ee82390a85a26958f47f2b5842d3e37a1a2938cca78dc1814b355b4a6e6451": null,
+        "0178517308fb7e933a07c5356c6a2460065446241f900de58aa3d57af4955458": {
+          "added": 1796142476000,
+          "file": {
+            "name": "/acreetion-docs.apk",
+            "sha256": "0178517308fb7e933a07c5356c6a2460065446241f900de58aa3d57af4955458",
+            "size": 52259
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.messages": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.messages.3.png",
+            "sha256": "59e4251b26530b40b508b3bfbdf44a76022bc7d730a2263d8b6dd39833e3391a",
+            "size": 2547
+          }
+        }
+      },
+      "versions": {
+        "369b9d63c1dc3c02d7995ffb4a5cb090cfb55f9ac971fcfc26f5f01206592be5": null,
+        "558fa0fbc5d71c26f8847585dbd0e6dbed09b3fc626d42c3efb065a0122f375c": {
+          "added": 1796142479000,
+          "file": {
+            "name": "/acreetion-messages.apk",
+            "sha256": "558fa0fbc5d71c26f8847585dbd0e6dbed09b3fc626d42c3efb065a0122f375c",
+            "size": 43771
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.READ_SMS"
+              },
+              {
+                "name": "android.permission.SEND_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_SMS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.phone": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.phone.4.png",
+            "sha256": "3697da2139af702c1b906ff81a5c04c086813b4d00a4da6009f5a141b359302d",
+            "size": 2691
+          }
+        }
+      },
+      "versions": {
+        "79d2e83fc36224392fedab7b563e4559b44af3b4cbd1510e71377b5f0bc54f0c": null,
+        "71e123db6d18ef585518bbdc685c888d6e06bc60c041568fce78599e740cb51a": {
+          "added": 1796142479000,
+          "file": {
+            "name": "/acreetion-phone.apk",
+            "sha256": "71e123db6d18ef585518bbdc685c888d6e06bc60c041568fce78599e740cb51a",
+            "size": 35431
+          },
+          "manifest": {
+            "versionName": "2.1",
+            "versionCode": 4,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.READ_CALL_LOG"
+              },
+              {
+                "name": "android.permission.READ_CONTACTS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.photos": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.photos.6.png",
+            "sha256": "3e466a318126dd1f5991ce89d2c82227d486f436f50b95b941155c64fb94d176",
+            "size": 2737
+          }
+        }
+      },
+      "versions": {
+        "72dedda383b5e9565fc789d6a9fb55b30b86020b0b0269ea38bcbfe55786c74b": null,
+        "7a7d668285f4f50c5c00d2a7800aeae92fad9eea49d3397be9f96ca000a83529": {
+          "added": 1796142487000,
+          "file": {
+            "name": "/acreetion-photos.apk",
+            "sha256": "7a7d668285f4f50c5c00d2a7800aeae92fad9eea49d3397be9f96ca000a83529",
+            "size": 94331519
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.postdrip": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.postdrip.3.png",
+            "sha256": "b5c5ff799a1419c99f66c857054a1f0a748e201c97c1cbee5b6905ffce0de6a4",
+            "size": 2618
+          }
+        }
+      },
+      "versions": {
+        "28e8156cb1699ad29482fb666e5bbf1682f44941e948fb2dc5914d807a6f22fd": null,
+        "294981508612b481cb120701afe60dcfab1c93fef38c6dc7e83bcc143750305d": {
+          "added": 1796142488000,
+          "file": {
+            "name": "/acreetion-postdrip.apk",
+            "sha256": "294981508612b481cb120701afe60dcfab1c93fef38c6dc7e83bcc143750305d",
+            "size": 25680
+          },
+          "manifest": {
+            "versionName": "0.2.1",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "e2629f505c90ac2e8bf988aced3aaf5809b68dfdeacaefd4d02ff4f75e0da5bc"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.services": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.services.6.png",
+            "sha256": "2bc2c66f656cf6b07744d224d2896445c7072b5f6d1100238a5bdd8dd0088e3c",
+            "size": 4535
+          }
+        }
+      },
+      "versions": {
+        "d28f764dcb3faa342acd7f444c5f50af743ebe29ab3e569af27cb1b7aa776501": null,
+        "7d2548d12ddf3fe2d599d9cd3f323558392a814fd32baaa947968e35834e99fc": {
+          "added": 1796142489000,
+          "file": {
+            "name": "/acreetion-services.apk",
+            "sha256": "7d2548d12ddf3fe2d599d9cd3f323558392a814fd32baaa947968e35834e99fc",
+            "size": 55603
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.tty": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.tty.3.png",
+            "sha256": "719f2c3fef2c40c3c98477f9d32c9e388ae5aa1b8862c5cca1f3ccaeaf5e34cc",
+            "size": 2210
+          }
+        }
+      },
+      "versions": {
+        "5269b2bd8c5b42ee5f341c99c79a71e7a2e1b1d498366e7f856854ca925cdcff": null,
+        "0e745fa02951d8c5fb34b435d6c6f1cd79ecea5087c2fb1b92150ca6fc232b2b": {
+          "added": 1796142489000,
+          "file": {
+            "name": "/acreetion-tty.apk",
+            "sha256": "0e745fa02951d8c5fb34b435d6c6f1cd79ecea5087c2fb1b92150ca6fc232b2b",
+            "size": 256583
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.tube": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.tube.4.png",
+            "sha256": "35f9f5889e36d9a47ec02d32e01528063c9352f74e7d99cf01ef3628f563a3cf",
+            "size": 2101
+          }
+        }
+      },
+      "versions": {
+        "e782e360770d69d39b6e2d08ca5d1416e78db0edf9049bf57a4ca839ddfe6ef9": null,
+        "8be4a09c5c070ae484a83191b9f0a2e67fe6e0a6b20f218a5cf0d30edaae1077": {
+          "added": 1796142490000,
+          "file": {
+            "name": "/acreetion-tube.apk",
+            "sha256": "8be4a09c5c070ae484a83191b9f0a2e67fe6e0a6b20f218a5cf0d30edaae1077",
+            "size": 22173
+          },
+          "manifest": {
+            "versionName": "1.3",
+            "versionCode": 4,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.view3d": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.view3d.2.png",
+            "sha256": "6c36e0c5e8f1ca8e3268047bbe0aa2ae5498132bc5422a7e876fafec924ac7dd",
+            "size": 2855
+          }
+        }
+      },
+      "versions": {
+        "f01b8ddc0ad825a4d9f6ad377da992b789ea0e10e94e8f1cca2bb961f9b1a468": null,
+        "c1911476e485b7cc91d90877d4b60e8b6382be7193fbda165fc268855a39ae19": {
+          "added": 1796142490000,
+          "file": {
+            "name": "/acreetion-view3d.apk",
+            "sha256": "c1911476e485b7cc91d90877d4b60e8b6382be7193fbda165fc268855a39ae19",
+            "size": 27586
+          },
+          "manifest": {
+            "versionName": "1.1",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "324ba0707de83284cfac35ea1efcc63f4f44bfcaedbbcf04a7812d1d5074aba8"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "org.acreetionos.watch": {
+      "metadata": {
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.watch.8.png",
+            "sha256": "222ecc4940e6f94f5f6d7492fb153af83ed8e3829f814ce114e1aecd547fbd53",
+            "size": 3236
+          }
+        }
+      },
+      "versions": {
+        "046c4ca9c0f499ecb4b35b360301182bd356f350dd913a06606c0ede29e211bf": null,
+        "39ce11dc205d99a1378607fda4afa4d42c6f37f166310e6f75566722d184fc83": {
+          "added": 1796142491000,
+          "file": {
+            "name": "/acreetion-watch.apk",
+            "sha256": "39ce11dc205d99a1378607fda4afa4d42c6f37f166310e6f75566722d184fc83",
+            "size": 34646
+          },
+          "manifest": {
+            "versionName": "1.7",
+            "versionCode": 8,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
