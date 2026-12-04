@@ -12,13 +12,13 @@ https://fdroid.acreetionos.org/repo
 
 ## A note on these apps
 
-These apps weren't originally designed for other people -- they were built
-for one person, for her own phone and her own server, as personal
-replacements for the stock Google apps (to get off Google Mobile Services
-tracking). They were made public because people asked. You're welcome to
-use them anyway -- just know they were built for one person's setup, so
-some of them expect her server, her accounts, or the AcreetionServices
-companion app to be installed.
+These apps were built as personal replacements for the stock Google apps
+(to get off Google Mobile Services tracking) and made public because people
+asked. You use them with YOUR OWN accounts and YOUR OWN servers: no app is
+preconfigured with the developer's server or accounts, and nothing routes
+through them. Account apps work standalone with your own Google, Nextcloud,
+Immich or DAV sign-in; installing the AcreetionServices companion app adds
+central sign-in and custom providers.
 
 ## What's in here
 
