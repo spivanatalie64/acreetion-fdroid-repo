@@ -12,6 +12,8 @@ Description: |-
 
   App predictions that stay on the phone: with your permission (Usage Access), the drawer reads the system's own app-usage events from the last 7 days and scores each app by how often you open it, the time of day you tend to open it, and how recently -- all computed on the phone, with no storage of its own. Turn "App predictions" off in Settings and the row disappears and usage is never queried.
 
-  The strongest guarantee is structural: the app has no INTERNET permission at all, so it cannot send anything anywhere. No Google services, no analytics, no ads. Honest status: this build is build-verified and signature-verified, but has not yet been run on a device.
+  A feed panel without Google (new in 1.3): the screen left of home, where Google Discover would sit, can show your unread articles from Miniflux -- an open source feed reader (Apache-2.0) that you run yourself -- or, in Direct RSS mode, headlines fetched straight from feed addresses you list. How it works: the launcher sends requests only to your Miniflux address (with a revocable API key you create there, never your password) or to the feed sites themselves; it saves the last batch of stories on the phone so the panel works offline. The panel is off by default and fetches nothing until you switch it on and configure it.
+
+  Permissions, honestly: versions up to 1.2 had no INTERNET permission at all. Version 1.3 adds INTERNET (plus ACCESS_NETWORK_STATE) for the feed panel only -- a feed cannot work without fetching. Everything else in the app still works entirely on-device, there are no Google services, no analytics and no ads, and with the feed off the launcher makes no network requests. Honest status: this build is build-verified and signature-verified, but has not yet been run on a device.
 
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

@@ -10,4 +10,6 @@ Description: |-
 
   Honest limits, stated plainly: this one does talk to Google -- it is a window onto YouTube's own service, because there is no other YouTube library to show. What it removes is the app and its Play services machinery around the videos, not YouTube itself. (For a YouTube front end that keeps your browser away from Google entirely, see Acreetionious.) It has no downloads, no ad blocking and no background play.
 
+  Tube is the one app in the suite whose provider is switched in Tube itself, not in AcreetionServices. You can choose between the YouTube web provider and an Acreetionious instance. YouTube web is the preset; you can replace it by entering the address of an Acreetionious instance you choose -- for example one you run yourself -- and Tube will use that instance instead. Change the setting back at any time to return to YouTube web.
+
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

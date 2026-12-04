@@ -12,4 +12,6 @@ Description: |-
 
   What leaves the phone goes only to the server you configured -- your Nextcloud, or Google if you connected Drive. There are no analytics, no ads and no third-party servers. Honest limits: whole files are loaded into memory to move them, so extremely large files are bounded by the phone's RAM, and Drive deletes are trash-only.
 
+  Cloud does not have a fixed backend. It uses whichever provider you have chosen for files in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. For files the kinds include WebDAV and Google APIs, and Nextcloud and Google are included only as deletable presets. You can delete a preset and point Cloud at your own server instead -- your own Nextcloud, or a plain WebDAV server. Change the files provider in AcreetionServices and Cloud uses the new one. If no files provider is set up, Cloud's accounts screen points you to AcreetionServices to add one.
+
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

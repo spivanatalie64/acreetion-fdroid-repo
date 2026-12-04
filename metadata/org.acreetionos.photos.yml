@@ -10,4 +10,6 @@ Description: |-
 
   Sign-in details are kept in the app; Immich uses an API key from your Immich account. Honest limits: there is no on-device gallery -- the app does not read the phone's photo library and does not back anything up in the background. It has no albums, editing or sharing, and videos are not played back in the app yet.
 
+  Photos uses whichever provider you have chosen for photos in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The provider kind for photos is Immich, included as a deletable preset. You can delete a preset and point Photos at your own Immich server instead. Change the photos provider in AcreetionServices and Photos uses the new one. Photos keeps its own sign-in screen as a fallback and as the way to reach the Google Picker.
+
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.

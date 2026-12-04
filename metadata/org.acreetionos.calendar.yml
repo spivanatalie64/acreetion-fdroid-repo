@@ -12,4 +12,6 @@ Description: |-
 
   Honest limits: the app is read-only -- it displays a merged agenda (yesterday through about a month ahead) but cannot create, edit or delete events, and it has no reminders. Events are fetched fresh each time you look; nothing is synced or stored in a local database.
 
+  Calendar uses whichever provider you have chosen for calendar in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The kinds for calendar include CalDAV and Google APIs, and Nextcloud, Google, and Proton are included only as deletable presets. You can delete a preset and point Calendar at your own CalDAV server instead -- for example your own Nextcloud, or Radicale or Baikal. Change the calendar provider in AcreetionServices and Calendar uses the new one. If no calendar provider is set up, Calendar's accounts screen points you to AcreetionServices to add one.
+
   These apps weren't originally designed for other people -- they were built for one person, for her own phone and her own server. You're welcome to use them anyway.
