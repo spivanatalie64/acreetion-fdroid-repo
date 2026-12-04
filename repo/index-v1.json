@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1796362679000,
+    "timestamp": 1796363336000,
     "version": 20002,
     "name": "AcreetionOS",
     "icon": "icon.png",
@@ -140,13 +140,13 @@
       "categories": [
         "Graphics"
       ],
-      "suggestedVersionCode": "4",
+      "suggestedVersionCode": "5",
       "description": "Acreetion Photos replaces Google Photos. Your library lives on your own Immich server; Google Photos is an optional second source for importing pictures out.\n\nHow it works: the main library is Immich, the self-hosted photo server -- the app browses, searches and uploads to it using Immich's own API, talking directly to the server you configure (photos go from the phone to your server, nowhere else). The Google side uses Google's official Picker: you pick photos in Google's own picker page, shown inside the app in a Mozilla Gecko browser view, and only the photos you picked are downloaded. Uploads to Google are one-way, of files you choose.\n\nSign-in details are kept in the app; Immich uses an API key from your Immich account. Honest limits: there is no on-device gallery -- the app does not read the phone's photo library and does not back anything up in the background. It has no albums, editing or sharing, and videos are not played back in the app yet.\n\nPhotos uses whichever provider you have chosen for photos in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The provider kind for photos is Immich, included as a deletable preset. You can delete a preset and point Photos at your own Immich server instead. Change the photos provider in AcreetionServices and Photos uses the new one. Photos keeps its own sign-in screen as a fallback and as the way to reach the Google Picker.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.",
       "license": "Unknown",
       "name": "Acreetion Photos",
       "summary": "Personal photo gallery, part of the Acreetion suite",
       "added": 1796142487000,
-      "icon": "org.acreetionos.photos.4.png",
+      "icon": "org.acreetionos.photos.5.png",
       "packageName": "org.acreetionos.photos",
       "lastUpdated": 1796142487000
     },
@@ -210,13 +210,13 @@
       "categories": [
         "System"
       ],
-      "suggestedVersionCode": "4",
-      "description": "AcreetionServices is the companion the rest of the suite runs on. It does, locally on the phone, the one job Google Play services does for Google's apps: it holds the sign-ins, so the other apps do not each need your passwords.\n\nHow it works: you sign in once here -- Google (with the standard OAuth flow, in your browser), your Nextcloud server, and your Immich server. The service keeps those tokens in its own private app storage on the phone and runs a small relay that listens only on the phone itself (127.0.0.1, port 18765 -- nothing on your network can reach it). When a suite app needs your files, calendar or contacts, it asks the relay; the service attaches the right credentials and makes the request to Google, Nextcloud or Immich, and hands the result back. The suite apps never see your passwords.\n\nIt starts itself after a reboot and otherwise stays out of the way. Honest limits: your tokens are kept in the app's private storage, protected by Android's app sandbox rather than by separate encryption, and the relay trusts other apps on the same phone -- it is built for one person's phone, not a shared device.\n\nAcreetionServices is where the backends for the whole suite are set up, as providers. A provider is a named entry with a kind, a server address, and a sign-in. The kinds are WebDAV, CalDAV, CardDAV, Google APIs, Immich, and web-tab providers. Nextcloud, Google, Immich, and Proton are included only as presets -- ready-made entries you can edit or delete, not fixed choices. You can delete any preset, add your own provider, and point a kind at your own server -- your own Nextcloud, a plain WebDAV server, Radicale or Baikal for calendar and contacts, or your own Immich. You also pick, per category -- files, documents, calendar, contacts, and photos -- which provider each app uses, so the categories do not all have to live in the same place. If you delete a provider, it is removed from the apps that used it, and those apps show how to add one instead. A written Acreetion Provider spec describes the format, so future provider apps for new protocols can be added the same way.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.",
+      "suggestedVersionCode": "5",
+      "description": "AcreetionServices is the companion the rest of the suite runs on. It does, locally on the phone, the one job Google Play services does for Google's apps: it holds the sign-ins, so the other apps do not each need your passwords.\n\nHow it works: you sign in once here -- Google (with the standard OAuth flow, in your browser; the bundled public installed-app client ID, or your own Desktop-app OAuth client ID if you enter one in the app), your Nextcloud server, and your Immich server. The service keeps those tokens in its own private app storage on the phone and runs a small relay that listens only on the phone itself (127.0.0.1, port 18765 -- nothing on your network can reach it). When a suite app needs your files, calendar or contacts, it asks the relay; the service attaches the right credentials and makes the request to Google, Nextcloud or Immich, and hands the result back. The suite apps never see your passwords.\n\nIt starts itself after a reboot and otherwise stays out of the way. Honest limits: your tokens are kept in the app's private storage, protected by Android's app sandbox rather than by separate encryption, and the relay trusts other apps on the same phone -- it is built for one person's phone, not a shared device.\n\nAcreetionServices is where the backends for the whole suite are set up, as providers. A provider is a named entry with a kind, a server address, and a sign-in. The kinds are WebDAV, CalDAV, CardDAV, Google APIs, Immich, and web-tab providers. Nextcloud, Google, Immich, and Proton are included only as presets -- ready-made entries you can edit or delete, not fixed choices. You can delete any preset, add your own provider, and point a kind at your own server -- your own Nextcloud, a plain WebDAV server, Radicale or Baikal for calendar and contacts, or your own Immich. You also pick, per category -- files, documents, calendar, contacts, and photos -- which provider each app uses, so the categories do not all have to live in the same place. If you delete a provider, it is removed from the apps that used it, and those apps show how to add one instead. A written Acreetion Provider spec describes the format, so future provider apps for new protocols can be added the same way.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.",
       "license": "Unknown",
       "name": "AcreetionServices",
       "summary": "Background companion service for the Acreetion suite",
       "added": 1796142489000,
-      "icon": "org.acreetionos.services.4.png",
+      "icon": "org.acreetionos.services.5.png",
       "packageName": "org.acreetionos.services",
       "lastUpdated": 1796142489000
     },
@@ -622,7 +622,7 @@
       {
         "added": 1796142487000,
         "apkName": "acreetion-photos.apk",
-        "hash": "69b5f31ff165dbc3791ea4604e16c74cb27539b24b0a2c51cbdf4147b3c6228f",
+        "hash": "72dedda383b5e9565fc789d6a9fb55b30b86020b0b0269ea38bcbfe55786c74b",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -631,7 +631,7 @@
         "packageName": "org.acreetionos.photos",
         "sig": "bab416a1b9ae4fa997696266d35ed195",
         "signer": "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834",
-        "size": 94321384,
+        "size": 94321239,
         "targetSdkVersion": 29,
         "uses-permission": [
           [
@@ -651,8 +651,8 @@
             null
           ]
         ],
-        "versionCode": 4,
-        "versionName": "1.3"
+        "versionCode": 5,
+        "versionName": "1.4"
       }
     ],
     "org.acreetionos.postdrip": [
@@ -685,13 +685,13 @@
       {
         "added": 1796142489000,
         "apkName": "acreetion-services.apk",
-        "hash": "febf42aa56f62a1b8ab09e53d6338e3084a9d7161dfdfc09cdc7dd6e7875fcf3",
+        "hash": "d28f764dcb3faa342acd7f444c5f50af743ebe29ab3e569af27cb1b7aa776501",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "packageName": "org.acreetionos.services",
         "sig": "bab416a1b9ae4fa997696266d35ed195",
         "signer": "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834",
-        "size": 32773,
+        "size": 34491,
         "targetSdkVersion": 29,
         "uses-permission": [
           [
@@ -711,8 +711,8 @@
             null
           ]
         ],
-        "versionCode": 4,
-        "versionName": "1.3"
+        "versionCode": 5,
+        "versionName": "1.4"
       }
     ],
     "org.acreetionos.tty": [
