@@ -4,9 +4,9 @@ License: Unknown
 Name: Acreetion Tube
 Summary: Personal video app, part of the Acreetion suite
 Description: |-
-  Acreetion Tube replaces the YouTube app. It is YouTube and YouTube Music, the mobile websites, in a clean app shell of their own.
+  Acreetion Tube replaces the YouTube app. With your own Acreetionious (Invidious) instance it is a fully native client: it talks to the instance's API directly and plays videos in the platform media player -- no web view of any kind. Without an instance, YouTube and YouTube Music web pages are rendered with GeckoView, Mozilla's browser engine bundled in the app -- never the Android system WebView.
 
-  How it works: the app is a browser view pointed at YouTube's mobile web apps (m.youtube.com and music.youtube.com), with fullscreen video support. Videos play in the page, exactly as they do in a browser -- there is no YouTube app, no Google Play services and no separate player. Links to YouTube open inside; links to anywhere else are handed to your real browser. If you sign in, you sign in to YouTube's own page, and the session stays in the app's browser profile.
+  How it works: pick your provider in Tube's Provider setting. Acreetionious: the app fetches popular/search results from {your instance}/api/v1, and streams play natively. YouTube web: the mobile sites (m.youtube.com, music.youtube.com) load in a bundled GeckoView (the same Mozilla engine Acreetion Photos uses); if you sign in, the session stays in the app's Gecko profile on your phone. Links to YouTube stay inside; links elsewhere are handed to your real browser. There is no YouTube app and no Google Play services. The app is about 94 MB because the Gecko engine is bundled in it.
 
   Honest limits, stated plainly: this one does talk to Google -- it is a window onto YouTube's own service, because there is no other YouTube library to show. What it removes is the app and its Play services machinery around the videos, not YouTube itself. (For a YouTube front end that keeps your browser away from Google entirely, see Acreetionious.) It has no downloads, no ad blocking and no background play.
 

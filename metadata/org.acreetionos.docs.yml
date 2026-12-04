@@ -8,7 +8,7 @@ Description: |-
 
   How it works: it browses both backends the same way Acreetion Cloud does -- Nextcloud over WebDAV, Drive over the Google Drive API -- filtered down to document types (documents, spreadsheets, presentations, PDFs, office files). There is no editor built into the app. Editing happens where the document already lives: office files on Nextcloud open in the Nextcloud web office (Collabora) inside the app, and Google files open in Google's web editor in your browser.
 
-  Sign-in is handled once by the AcreetionServices companion app, which holds the accounts and passes requests through a connection that never leaves the phone (127.0.0.1). The Nextcloud web office asks for its own web sign-in once, inside the app.
+  Sign-in is handled once by the AcreetionServices companion app, which holds the accounts and passes requests through a connection that never leaves the phone (127.0.0.1). The Nextcloud web office asks for its own web sign-in once, inside the app. The Collabora/Nextcloud editor opens in GeckoView (Mozilla's engine, bundled in the app), not the Android system WebView. The app is about 94 MB because the Gecko engine is bundled in it.
 
   Honest limits: no offline editing and no editor of its own -- if the server is unreachable, documents can be downloaded but not edited.
 

@@ -192,3 +192,38 @@ the launcher source's next build). Verification gate PASS (maker +
 recompute checker + adversarial distinctness/old-hash sweep): the old
 shared icon (sha256 47d08942...) appears in zero shipped APKs, and all
 live-served per-app icons hash distinct.
+
+## WebView-removal release (2026-12-03 PT, Natalie's direction "You are not using built in webviews")
+
+Standing rule: no app in the suite uses the Android system (built-in)
+WebView. Conversions, integrated on top of the icons release:
+- Tube 1.4 (5): native Invidious API client (popular/search/videos from
+  the user's own instance's /api/v1, platform-player playback) +
+  GeckoView fallback for YouTube web. No longer a browser shell; the
+  F-Droid description and showcase say so, and disclose the ~94 MB
+  size (bundled Mozilla Gecko engine, arm64).
+- Calendar 1.6 (7): Proton tab rendered with GeckoView, not the
+  system WebView (Proton has no public API). ~94 MB, disclosed.
+- Docs 1.6 (7): Collabora/Nextcloud editor in GeckoView; the
+  android.webkit.MimeTypeMap utility replaced by an in-file MIME map.
+  ~94 MB, disclosed.
+Verification gate PASS: maker (source grep zero android.webkit in app
+code; badging/signer/jarsigner; packaged icons pixel-identical to the
+icons release) + Checker A recompute (badging, suite signer cert,
+source-icon hashes == design masters, blank own-account defaults,
+arm64-only native libs) + Checker B adversarial dex attribution
+(every android/webkit reference in the dex belongs to Mozilla/AndroidX
+library code; zero from org.acreetionos.* classes; exactly 2
+android/webkit type-descriptor strings per APK, both library-origin,
+as characterised in webview-removal/CHECKER_B.md).
+Emulator smoke test: ABI-BLOCKED, stated plainly -- all three APKs
+bundle arm64-only Gecko native libs, and her PC's API 35 AVD
+(ownacct_api35, x86_64) refuses them with verbatim
+"Failure [INSTALL_FAILED_NO_MATCHING_ABIS: INSTALL_FAILED_NO_MATCHING_ABIS: Failed to extract native libraries, res=-113]"
+-- the same emulator-ABI limit the own-accounts test hit with Photos.
+Published on the strength of the verification gate; a physical ARM
+device test is still owed. Known limits carried from staging: Tube's
+Gecko path has no HTML5 fullscreen delegate wired; native-path
+playback is in-layout. Cloud + Photos still import
+android.webkit.MimeTypeMap (a MIME utility, not a WebView) -- a future
+cleanup can swap them to the Docs in-file pattern.
