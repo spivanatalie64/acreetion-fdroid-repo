@@ -1,0 +1,99 @@
+{
+  "repo": {
+    "timestamp": 1796507449000,
+    "categories": {
+      "Camera": {
+        "name": {
+          "en-US": "Camera"
+        }
+      }
+    }
+  },
+  "packages": {
+    "org.acreetionos.camera": {
+      "metadata": {
+        "added": 1796507449000,
+        "categories": [
+          "Camera",
+          "Multimedia"
+        ],
+        "issueTracker": "https://github.com/spivanatalie64/acreetion-camera/issues",
+        "lastUpdated": 1796507449000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/spivanatalie64/acreetion-camera",
+        "name": {
+          "en-US": "Acreetion Camera"
+        },
+        "summary": {
+          "en-US": "A full-featured camera with a Pixel-style interface"
+        },
+        "description": {
+          "en-US": "Acreetion Camera is a fork of Open Camera (GPL v3 or later, by Mark Harman) with the interface reworked into the Pixel camera layout style: a swipeable mode carousel above a large ring shutter button, a minimal top bar, the last-shot thumbnail next to the shutter, and quick settings behind the chevron panel. The full Open Camera feature set and settings remain reachable -- nothing was removed to make it look simpler.\n\nThe mode carousel, honestly: every entry maps to a real capability of the app and your device. Night is your device's own Camera2 vendor night extension when the device offers one, and otherwise the app's multi-frame noise reduction mode. Portrait appears only on devices that offer a Camera2 bokeh (portrait) extension -- there is no software-simulated portrait mode, and it is simply absent where the hardware does not provide it. Photo is the standard mode, Video switches to video recording, Panorama is the guided panorama mode, and HDR is the multi-exposure HDR mode. This app is not Google Camera, is not affiliated with Google, and does not contain or claim Pixel computational photography features (there is no \"Night Sight\" and no HDR+ here). The other photo modes (DRO, exposure and focus bracketing, fast burst, and any other vendor extensions your device offers) remain available in the chevron panel and in Settings, as upstream.\n\nFeatures (from Open Camera): Camera2 API support, auto-stabilise, multitouch zoom, flash/torch, choice of focus modes, face detection, front/back cameras, video recording with resolution choice, timer, burst modes, configurable GUI, optional geotagging, external microphone support, RAW (DNG) capture, manual controls where the device supports them, and more.\n\nPrivacy: the app has no INTERNET permission, contains no analytics and no ads, and makes no network connections. Photos and videos are saved on your device (MediaStore / your chosen folder). Location is only used if you turn geotagging on.\n\nSource code: https://github.com/spivanatalie64/acreetion-camera -- the fork is GPL v3 or later like its upstream, and the upstream release it is built from (Open Camera 1.56.2) is recorded in the README there."
+        },
+        "preferredSigner": "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+      },
+      "versions": {
+        "3fd69f370020932b719126f1ef311cdd2d815a0af18dc5d94b87dff848d5d534": {
+          "added": 1796507449000,
+          "file": {
+            "name": "/org.acreetionos.camera_1.apk",
+            "sha256": "3fd69f370020932b719126f1ef311cdd2d815a0af18dc5d94b87dff848d5d534",
+            "size": 4912533
+          },
+          "manifest": {
+            "versionName": "1.0",
+            "versionCode": 1,
+            "features": [
+              {
+                "name": "android.hardware.camera"
+              },
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 23,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.BLUETOOTH_SCAN"
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdkVersion": 28
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "org.acreetionos.camera.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 28
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

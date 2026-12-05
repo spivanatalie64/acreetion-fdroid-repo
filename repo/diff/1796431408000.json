@@ -1,1 +1,355 @@
-{"repo": {"timestamp": 1796435655000}, "packages": {"org.acreetionos.adapter": {"metadata": {"added": 1796142473000, "lastUpdated": 1796142473000}, "versions": {"b48de9460ae016f318f0df674491e02c668a94702f7c40f864d5658deebac999": {"added": 1796142473000}}}, "org.acreetionos.calendar": {"metadata": {"added": 1796142474000, "lastUpdated": 1796142474000}, "versions": {"b5426906ae9d6978084cde3e7754744374fc606249ceea9c895f917f621925e2": {"added": 1796142474000}}}, "org.acreetionos.cloud": {"metadata": {"added": 1796142475000, "lastUpdated": 1796142475000}, "versions": {"5ebde76c0fbcbbbe15d26aa2fed4f140c71e1d91e3b74e7d107cfc255aa10ec1": {"added": 1796142475000}}}, "org.acreetionos.contacts": {"metadata": {"added": 1796142475000, "lastUpdated": 1796142475000}, "versions": {"cb2cdfa73972284c1dff6b2edbcd0fc70a3298ac5c1286e77d3813dfe8eea218": {"added": 1796142475000}}}, "org.acreetionos.docs": {"metadata": {"added": 1796142476000, "lastUpdated": 1796142476000}, "versions": {"a4c2ec4ff6d8de0fed3c8ad01e9e4196b164f4b9177d051ad9c857dad8c14fcc": {"added": 1796142476000}}}, "org.acreetionos.launcher": {"metadata": {"added": 1796142478000, "lastUpdated": 1796435655000, "description": {"en-US": "Acreetion Launcher is the AcreetionOS home screen -- the app Android hands your Home button to. It replaces Pixel Launcher and the Google search bar, and it is built from the LineageOS Trebuchet launcher (Launcher3, Apache-2.0) with the hard LineageOS dependencies removed, so it runs on ordinary Android 12 and up phones.\n\nHow it works: your home screen layout, folders and widgets are kept in the launcher's own database on the phone. There is no account and nothing to sign into.\n\nAt A Glance, without Google: the row at the top of the first home screen shows the live date, your next calendar event and your next alarm, all read from the phone itself -- the system clock, the on-device calendar and the alarm service. It refreshes when the time ticks or your calendar changes. There is no weather, deliberately: there is no on-device weather source that does not come from Google, and a weather web service would have to send your location off the phone.\n\nApp predictions that stay on the phone: with your permission (Usage Access), the drawer reads the system's own app-usage events from the last 7 days and scores each app by how often you open it, the time of day you tend to open it, and how recently -- all computed on the phone, with no storage of its own. Turn \"App predictions\" off in Settings and the row disappears and usage is never queried.\n\nThe feed, built into the launcher (new in 1.5): the screen left of home -- the minus-one slot, where Google Discover sits on a Pixel -- is the launcher's own feed panel, rendered by the launcher itself as part of the home screen. Swipe right from your first home screen and it opens. New in 1.7: its default source is Acreetion News -- our own news aggregator at news.nataliespiva.us, a public AcreetionOS project service (like this F-Droid repo, not a personal server) that collects stories server-side from public RSS feeds -- BBC World, NPR, The Guardian, Ars Technica, Hacker News, The Verge, Al Jazeera, ScienceDaily, NASA and DW -- so the panel shows real stories on the first swipe with no setup, and for stories the launcher talks to news.nataliespiva.us and nowhere else. The earlier sources remain available in Feed settings: your unread articles from Miniflux -- an open source feed reader (Apache-2.0) that you run yourself -- or, in Direct RSS mode, headlines fetched straight from feed addresses you list; switching to one of those changes where the launcher sends requests (your Miniflux address, with a revocable API key you create there, never your password, or the feed sites themselves). Either way it saves the last batch of stories on the phone so the panel works offline. The feed is off by default and fetches nothing until you turn it on -- but the slot is always there: while the feed is off, swiping to it shows a card that says so and offers a Turn on the feed button, and the feed settings sit at the top level of the launcher Settings under \"Feed\", not buried in a submenu. (In 1.4 the panel shipped switched off with its settings inside a screen the Settings app deletes on phones without Google's suggestions package, so on a de-Googled phone there was no visible feed at all; 1.5 is the fix, tracked as issue #8 on the launcher repo.)\n\nSearch that works without Google (new in 1.6): the app drawer search bar searches the apps installed on your phone, on the phone -- typing never leaves the device. If you want web search too, Settings -> Search -> \"Web search provider\" takes an address you type yourself, with {query} where the search words go -- for example the search page of an Acreetionious instance you run. Nothing is pre-filled and there is no built-in provider and no Google default. While a provider is set, drawer search results end with a \"Search the web for ...\" row; tapping that row, and only tapping it, opens the address in your browser with {query} replaced by what you typed. Leave the setting empty and search stays entirely on-device. The same release cleans the out-of-box home layout: the generic default workspaces no longer ship the \"Google\" folder of Google app shortcuts or the Play Store shortcut (on a phone with no Google apps both were dead controls), and on 6x5-grid devices the default layout no longer includes Google's search widget either. Fresh installs get the clean layout; existing home screens are not rearranged. Tracked as issue #9 on the launcher repo.\n\nPermissions, honestly: versions up to 1.3.1 had no INTERNET permission at all. Version 1.4 added INTERNET (plus ACCESS_NETWORK_STATE) for the feed only -- a feed cannot work without fetching -- and 1.5, 1.6 and 1.7 keep exactly those two permissions, nothing more. Version 1.7 adds no permission: the Acreetion News fetch uses the same INTERNET permission the feed already had. The web search in 1.6 adds no permission and makes no requests itself: it opens your browser, and only when you tap its row. Everything else in the app still works entirely on-device, there are no Google services, no analytics and no ads, and with the feed off the launcher makes no network requests. This build also carries the 1.3.1 crash hotfixes: the At A Glance crash loop on first run without calendar permission, and a crash when opening Settings, are both fixed. Honest status: tested on an API 35 AOSP emulator on 2026-12-04 -- wiped fresh install (the out-of-box home screen has no Google folder and no Play Store shortcut), launcher Settings opening with the Feed and Search sections at the top level, the drawer search finding and launching an app, a nonsense query ending at an honest \"No apps found\" with no web row while no provider is set, then a provider configured through the real Settings dialog and the same query offering the \"Search the web\" row instead, that row opening a real results page in the browser, app results and the web row shown together for a matching query, and the feed panel still opening on the real swipe -- all passing with no crashes in the final build. Testing caught one real crash on the way: opening the drawer on a fresh install, before usage access is granted, overflowed the stack in the app predictions row and killed the launcher (issue #10 on the launcher repo); it is fixed in this build, and the fixed build is the one that passed the full run. It has not yet been tested on a physical device.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."}}, "versions": {"41ffc8f2d4dcdaa6d83dfcc74e1f182f758d12f57e963df55a113469d4f1ff29": {"added": 1796435655000, "file": {"name": "/org.acreetionos.launcher_9.apk", "sha256": "41ffc8f2d4dcdaa6d83dfcc74e1f182f758d12f57e963df55a113469d4f1ff29", "size": 17124890}, "manifest": {"versionName": "1.7-generic", "versionCode": 9, "usesSdk": {"minSdkVersion": 31, "targetSdkVersion": 35}, "signer": {"sha256": ["f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"]}, "usesPermission": [{"name": "android.permission.CALL_PHONE"}, {"name": "android.permission.SET_WALLPAPER"}, {"name": "android.permission.SET_WALLPAPER_HINTS"}, {"name": "android.permission.READ_EXTERNAL_STORAGE"}, {"name": "android.permission.RECEIVE_BOOT_COMPLETED"}, {"name": "android.permission.REQUEST_DELETE_PACKAGES"}, {"name": "android.permission.QUERY_ALL_PACKAGES"}, {"name": "android.permission.VIBRATE"}, {"name": "android.permission.POST_NOTIFICATIONS"}, {"name": "android.permission.USE_BIOMETRIC"}, {"name": "android.permission.READ_CALENDAR"}, {"name": "android.permission.PACKAGE_USAGE_STATS"}, {"name": "android.permission.INTERNET"}, {"name": "android.permission.ACCESS_NETWORK_STATE"}, {"name": "org.acreetionos.launcher.permission.READ_SETTINGS"}, {"name": "org.acreetionos.launcher.permission.WRITE_SETTINGS"}, {"name": "org.acreetionos.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"}]}}, "7633b3942069d549c27374d160c625f6de60656153c2a5de8fa8fc8235f49f11": {"added": 1796142478000}, "f1a8af4d88a546b4b7d356e5ab5b285ada3327c48fd50c59177f81d8b077b83b": {"added": 1796142478000}}}, "org.acreetionos.launcher.legacy": {"metadata": {"added": 1796359314000, "lastUpdated": 1796359314000}, "versions": {"f3fb44da12782f4199cb9484078afb27e462ead530e4e561c0ac7a21f4481f9b": {"added": 1796359314000}}}, "org.acreetionos.messages": {"metadata": {"added": 1796142479000, "lastUpdated": 1796142479000}, "versions": {"558fa0fbc5d71c26f8847585dbd0e6dbed09b3fc626d42c3efb065a0122f375c": {"added": 1796142479000}}}, "org.acreetionos.phone": {"metadata": {"added": 1796142479000, "lastUpdated": 1796142479000}, "versions": {"71e123db6d18ef585518bbdc685c888d6e06bc60c041568fce78599e740cb51a": {"added": 1796142479000}}}, "org.acreetionos.photos": {"metadata": {"added": 1796142487000, "lastUpdated": 1796142487000}, "versions": {"7a7d668285f4f50c5c00d2a7800aeae92fad9eea49d3397be9f96ca000a83529": {"added": 1796142487000}}}, "org.acreetionos.postdrip": {"metadata": {"added": 1796142488000, "lastUpdated": 1796142488000}, "versions": {"294981508612b481cb120701afe60dcfab1c93fef38c6dc7e83bcc143750305d": {"added": 1796142488000}}}, "org.acreetionos.services": {"metadata": {"added": 1796142489000, "lastUpdated": 1796142489000}, "versions": {"7d2548d12ddf3fe2d599d9cd3f323558392a814fd32baaa947968e35834e99fc": {"added": 1796142489000}}}, "org.acreetionos.tty": {"metadata": {"added": 1796142489000, "lastUpdated": 1796142489000}, "versions": {"0e745fa02951d8c5fb34b435d6c6f1cd79ecea5087c2fb1b92150ca6fc232b2b": {"added": 1796142489000}}}, "org.acreetionos.tube": {"metadata": {"added": 1796142490000, "lastUpdated": 1796142490000}, "versions": {"cd085aef03ff5892941c666940084a3f9c9ed5632a1429b4223b08d261efb082": {"added": 1796142490000}}}, "org.acreetionos.view3d": {"metadata": {"added": 1796142490000, "lastUpdated": 1796142490000}, "versions": {"c1911476e485b7cc91d90877d4b60e8b6382be7193fbda165fc268855a39ae19": {"added": 1796142490000}}}, "org.acreetionos.watch": {"metadata": {"added": 1796142491000, "lastUpdated": 1796142491000}, "versions": {"39ce11dc205d99a1378607fda4afa4d42c6f37f166310e6f75566722d184fc83": {"added": 1796142491000}}}}}
+{
+  "repo": {
+    "timestamp": 1796507449000,
+    "categories": {
+      "Camera": {
+        "name": {
+          "en-US": "Camera"
+        }
+      }
+    }
+  },
+  "packages": {
+    "org.acreetionos.adapter": {
+      "metadata": {
+        "added": 1796142473000,
+        "lastUpdated": 1796142473000
+      },
+      "versions": {
+        "b48de9460ae016f318f0df674491e02c668a94702f7c40f864d5658deebac999": {
+          "added": 1796142473000
+        }
+      }
+    },
+    "org.acreetionos.calendar": {
+      "metadata": {
+        "added": 1796142474000,
+        "lastUpdated": 1796142474000
+      },
+      "versions": {
+        "b5426906ae9d6978084cde3e7754744374fc606249ceea9c895f917f621925e2": {
+          "added": 1796142474000
+        }
+      }
+    },
+    "org.acreetionos.camera": {
+      "metadata": {
+        "added": 1796507449000,
+        "categories": [
+          "Camera",
+          "Multimedia"
+        ],
+        "issueTracker": "https://github.com/spivanatalie64/acreetion-camera/issues",
+        "lastUpdated": 1796507449000,
+        "license": "GPL-3.0-or-later",
+        "sourceCode": "https://github.com/spivanatalie64/acreetion-camera",
+        "name": {
+          "en-US": "Acreetion Camera"
+        },
+        "summary": {
+          "en-US": "A full-featured camera with a Pixel-style interface"
+        },
+        "description": {
+          "en-US": "Acreetion Camera is a fork of Open Camera (GPL v3 or later, by Mark Harman) with the interface reworked into the Pixel camera layout style: a swipeable mode carousel above a large ring shutter button, a minimal top bar, the last-shot thumbnail next to the shutter, and quick settings behind the chevron panel. The full Open Camera feature set and settings remain reachable -- nothing was removed to make it look simpler.\n\nThe mode carousel, honestly: every entry maps to a real capability of the app and your device. Night is your device's own Camera2 vendor night extension when the device offers one, and otherwise the app's multi-frame noise reduction mode. Portrait appears only on devices that offer a Camera2 bokeh (portrait) extension -- there is no software-simulated portrait mode, and it is simply absent where the hardware does not provide it. Photo is the standard mode, Video switches to video recording, Panorama is the guided panorama mode, and HDR is the multi-exposure HDR mode. This app is not Google Camera, is not affiliated with Google, and does not contain or claim Pixel computational photography features (there is no \"Night Sight\" and no HDR+ here). The other photo modes (DRO, exposure and focus bracketing, fast burst, and any other vendor extensions your device offers) remain available in the chevron panel and in Settings, as upstream.\n\nFeatures (from Open Camera): Camera2 API support, auto-stabilise, multitouch zoom, flash/torch, choice of focus modes, face detection, front/back cameras, video recording with resolution choice, timer, burst modes, configurable GUI, optional geotagging, external microphone support, RAW (DNG) capture, manual controls where the device supports them, and more.\n\nPrivacy: the app has no INTERNET permission, contains no analytics and no ads, and makes no network connections. Photos and videos are saved on your device (MediaStore / your chosen folder). Location is only used if you turn geotagging on.\n\nSource code: https://github.com/spivanatalie64/acreetion-camera -- the fork is GPL v3 or later like its upstream, and the upstream release it is built from (Open Camera 1.56.2) is recorded in the README there."
+        },
+        "preferredSigner": "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+      },
+      "versions": {
+        "3fd69f370020932b719126f1ef311cdd2d815a0af18dc5d94b87dff848d5d534": {
+          "added": 1796507449000,
+          "file": {
+            "name": "/org.acreetionos.camera_1.apk",
+            "sha256": "3fd69f370020932b719126f1ef311cdd2d815a0af18dc5d94b87dff848d5d534",
+            "size": 4912533
+          },
+          "manifest": {
+            "versionName": "1.0",
+            "versionCode": 1,
+            "features": [
+              {
+                "name": "android.hardware.camera"
+              },
+              {
+                "name": "android.hardware.microphone"
+              }
+            ],
+            "usesSdk": {
+              "minSdkVersion": 23,
+              "targetSdkVersion": 36
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.BLUETOOTH_SCAN"
+              },
+              {
+                "name": "android.permission.BLUETOOTH_CONNECT"
+              },
+              {
+                "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+                "maxSdkVersion": 28
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.RECORD_AUDIO"
+              },
+              {
+                "name": "android.permission.ACCESS_FINE_LOCATION"
+              },
+              {
+                "name": "android.permission.ACCESS_COARSE_LOCATION"
+              },
+              {
+                "name": "org.acreetionos.camera.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE",
+                "maxSdkVersion": 28
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.cloud": {
+      "metadata": {
+        "added": 1796142475000,
+        "lastUpdated": 1796142475000
+      },
+      "versions": {
+        "5ebde76c0fbcbbbe15d26aa2fed4f140c71e1d91e3b74e7d107cfc255aa10ec1": {
+          "added": 1796142475000
+        }
+      }
+    },
+    "org.acreetionos.contacts": {
+      "metadata": {
+        "added": 1796142475000,
+        "lastUpdated": 1796142475000
+      },
+      "versions": {
+        "cb2cdfa73972284c1dff6b2edbcd0fc70a3298ac5c1286e77d3813dfe8eea218": {
+          "added": 1796142475000
+        }
+      }
+    },
+    "org.acreetionos.docs": {
+      "metadata": {
+        "added": 1796142476000,
+        "lastUpdated": 1796142476000
+      },
+      "versions": {
+        "a4c2ec4ff6d8de0fed3c8ad01e9e4196b164f4b9177d051ad9c857dad8c14fcc": {
+          "added": 1796142476000
+        }
+      }
+    },
+    "org.acreetionos.launcher": {
+      "metadata": {
+        "added": 1796142478000,
+        "lastUpdated": 1796435655000,
+        "description": {
+          "en-US": "Acreetion Launcher is the AcreetionOS home screen -- the app Android hands your Home button to. It replaces Pixel Launcher and the Google search bar, and it is built from the LineageOS Trebuchet launcher (Launcher3, Apache-2.0) with the hard LineageOS dependencies removed, so it runs on ordinary Android 12 and up phones.\n\nHow it works: your home screen layout, folders and widgets are kept in the launcher's own database on the phone. There is no account and nothing to sign into.\n\nAt A Glance, without Google: the row at the top of the first home screen shows the live date, your next calendar event and your next alarm, all read from the phone itself -- the system clock, the on-device calendar and the alarm service. It refreshes when the time ticks or your calendar changes. There is no weather, deliberately: there is no on-device weather source that does not come from Google, and a weather web service would have to send your location off the phone.\n\nApp predictions that stay on the phone: with your permission (Usage Access), the drawer reads the system's own app-usage events from the last 7 days and scores each app by how often you open it, the time of day you tend to open it, and how recently -- all computed on the phone, with no storage of its own. Turn \"App predictions\" off in Settings and the row disappears and usage is never queried.\n\nThe feed, built into the launcher (new in 1.5): the screen left of home -- the minus-one slot, where Google Discover sits on a Pixel -- is the launcher's own feed panel, rendered by the launcher itself as part of the home screen. Swipe right from your first home screen and it opens. New in 1.7: its default source is Acreetion News -- our own news aggregator at news.nataliespiva.us, a public AcreetionOS project service (like this F-Droid repo, not a personal server) that collects stories server-side from public RSS feeds -- BBC World, NPR, The Guardian, Ars Technica, Hacker News, The Verge, Al Jazeera, ScienceDaily, NASA and DW -- so the panel shows real stories on the first swipe with no setup, and for stories the launcher talks to news.nataliespiva.us and nowhere else. The earlier sources remain available in Feed settings: your unread articles from Miniflux -- an open source feed reader (Apache-2.0) that you run yourself -- or, in Direct RSS mode, headlines fetched straight from feed addresses you list; switching to one of those changes where the launcher sends requests (your Miniflux address, with a revocable API key you create there, never your password, or the feed sites themselves). Either way it saves the last batch of stories on the phone so the panel works offline. The feed is off by default and fetches nothing until you turn it on -- but the slot is always there: while the feed is off, swiping to it shows a card that says so and offers a Turn on the feed button, and the feed settings sit at the top level of the launcher Settings under \"Feed\", not buried in a submenu. (In 1.4 the panel shipped switched off with its settings inside a screen the Settings app deletes on phones without Google's suggestions package, so on a de-Googled phone there was no visible feed at all; 1.5 is the fix, tracked as issue #8 on the launcher repo.)\n\nSearch that works without Google (new in 1.6): the app drawer search bar searches the apps installed on your phone, on the phone -- typing never leaves the device. If you want web search too, Settings -> Search -> \"Web search provider\" takes an address you type yourself, with {query} where the search words go -- for example the search page of an Acreetionious instance you run. Nothing is pre-filled and there is no built-in provider and no Google default. While a provider is set, drawer search results end with a \"Search the web for ...\" row; tapping that row, and only tapping it, opens the address in your browser with {query} replaced by what you typed. Leave the setting empty and search stays entirely on-device. The same release cleans the out-of-box home layout: the generic default workspaces no longer ship the \"Google\" folder of Google app shortcuts or the Play Store shortcut (on a phone with no Google apps both were dead controls), and on 6x5-grid devices the default layout no longer includes Google's search widget either. Fresh installs get the clean layout; existing home screens are not rearranged. Tracked as issue #9 on the launcher repo.\n\nPermissions, honestly: versions up to 1.3.1 had no INTERNET permission at all. Version 1.4 added INTERNET (plus ACCESS_NETWORK_STATE) for the feed only -- a feed cannot work without fetching -- and 1.5, 1.6 and 1.7 keep exactly those two permissions, nothing more. Version 1.7 adds no permission: the Acreetion News fetch uses the same INTERNET permission the feed already had. The web search in 1.6 adds no permission and makes no requests itself: it opens your browser, and only when you tap its row. Everything else in the app still works entirely on-device, there are no Google services, no analytics and no ads, and with the feed off the launcher makes no network requests. This build also carries the 1.3.1 crash hotfixes: the At A Glance crash loop on first run without calendar permission, and a crash when opening Settings, are both fixed. Honest status: tested on an API 35 AOSP emulator on 2026-12-04 -- wiped fresh install (the out-of-box home screen has no Google folder and no Play Store shortcut), launcher Settings opening with the Feed and Search sections at the top level, the drawer search finding and launching an app, a nonsense query ending at an honest \"No apps found\" with no web row while no provider is set, then a provider configured through the real Settings dialog and the same query offering the \"Search the web\" row instead, that row opening a real results page in the browser, app results and the web row shown together for a matching query, and the feed panel still opening on the real swipe -- all passing with no crashes in the final build. Testing caught one real crash on the way: opening the drawer on a fresh install, before usage access is granted, overflowed the stack in the app predictions row and killed the launcher (issue #10 on the launcher repo); it is fixed in this build, and the fixed build is the one that passed the full run. It has not yet been tested on a physical device.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        }
+      },
+      "versions": {
+        "41ffc8f2d4dcdaa6d83dfcc74e1f182f758d12f57e963df55a113469d4f1ff29": {
+          "added": 1796435655000,
+          "file": {
+            "name": "/org.acreetionos.launcher_9.apk",
+            "sha256": "41ffc8f2d4dcdaa6d83dfcc74e1f182f758d12f57e963df55a113469d4f1ff29",
+            "size": 17124890
+          },
+          "manifest": {
+            "versionName": "1.7-generic",
+            "versionCode": 9,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "org.acreetionos.launcher.permission.READ_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "7633b3942069d549c27374d160c625f6de60656153c2a5de8fa8fc8235f49f11": {
+          "added": 1796142478000
+        },
+        "f1a8af4d88a546b4b7d356e5ab5b285ada3327c48fd50c59177f81d8b077b83b": {
+          "added": 1796142478000
+        }
+      }
+    },
+    "org.acreetionos.launcher.legacy": {
+      "metadata": {
+        "added": 1796359314000,
+        "lastUpdated": 1796359314000
+      },
+      "versions": {
+        "f3fb44da12782f4199cb9484078afb27e462ead530e4e561c0ac7a21f4481f9b": {
+          "added": 1796359314000
+        }
+      }
+    },
+    "org.acreetionos.messages": {
+      "metadata": {
+        "added": 1796142479000,
+        "lastUpdated": 1796142479000
+      },
+      "versions": {
+        "558fa0fbc5d71c26f8847585dbd0e6dbed09b3fc626d42c3efb065a0122f375c": {
+          "added": 1796142479000
+        }
+      }
+    },
+    "org.acreetionos.phone": {
+      "metadata": {
+        "added": 1796142479000,
+        "lastUpdated": 1796142479000
+      },
+      "versions": {
+        "71e123db6d18ef585518bbdc685c888d6e06bc60c041568fce78599e740cb51a": {
+          "added": 1796142479000
+        }
+      }
+    },
+    "org.acreetionos.photos": {
+      "metadata": {
+        "added": 1796142487000,
+        "lastUpdated": 1796142487000
+      },
+      "versions": {
+        "7a7d668285f4f50c5c00d2a7800aeae92fad9eea49d3397be9f96ca000a83529": {
+          "added": 1796142487000
+        }
+      }
+    },
+    "org.acreetionos.postdrip": {
+      "metadata": {
+        "added": 1796142488000,
+        "lastUpdated": 1796142488000
+      },
+      "versions": {
+        "294981508612b481cb120701afe60dcfab1c93fef38c6dc7e83bcc143750305d": {
+          "added": 1796142488000
+        }
+      }
+    },
+    "org.acreetionos.services": {
+      "metadata": {
+        "added": 1796142489000,
+        "lastUpdated": 1796142489000
+      },
+      "versions": {
+        "7d2548d12ddf3fe2d599d9cd3f323558392a814fd32baaa947968e35834e99fc": {
+          "added": 1796142489000
+        }
+      }
+    },
+    "org.acreetionos.tty": {
+      "metadata": {
+        "added": 1796142489000,
+        "lastUpdated": 1796142489000
+      },
+      "versions": {
+        "0e745fa02951d8c5fb34b435d6c6f1cd79ecea5087c2fb1b92150ca6fc232b2b": {
+          "added": 1796142489000
+        }
+      }
+    },
+    "org.acreetionos.tube": {
+      "metadata": {
+        "added": 1796142490000,
+        "lastUpdated": 1796142490000
+      },
+      "versions": {
+        "cd085aef03ff5892941c666940084a3f9c9ed5632a1429b4223b08d261efb082": {
+          "added": 1796142490000
+        }
+      }
+    },
+    "org.acreetionos.view3d": {
+      "metadata": {
+        "added": 1796142490000,
+        "lastUpdated": 1796142490000
+      },
+      "versions": {
+        "c1911476e485b7cc91d90877d4b60e8b6382be7193fbda165fc268855a39ae19": {
+          "added": 1796142490000
+        }
+      }
+    },
+    "org.acreetionos.watch": {
+      "metadata": {
+        "added": 1796142491000,
+        "lastUpdated": 1796142491000
+      },
+      "versions": {
+        "39ce11dc205d99a1378607fda4afa4d42c6f37f166310e6f75566722d184fc83": {
+          "added": 1796142491000
+        }
+      }
+    }
+  }
+}
