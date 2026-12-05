@@ -1,0 +1,18 @@
+Categories:
+  - Camera
+  - Multimedia
+License: GPL-3.0-or-later
+Name: Acreetion Camera
+Summary: A full-featured camera with a Pixel-style interface
+Description: |-
+  Acreetion Camera is a fork of Open Camera (GPL v3 or later, by Mark Harman) with the interface reworked into the Pixel camera layout style: a swipeable mode carousel above a large ring shutter button, a minimal top bar, the last-shot thumbnail next to the shutter, and quick settings behind the chevron panel. The full Open Camera feature set and settings remain reachable -- nothing was removed to make it look simpler.
+
+  The mode carousel, honestly: every entry maps to a real capability of the app and your device. Night is your device's own Camera2 vendor night extension when the device offers one, and otherwise the app's multi-frame noise reduction mode. Portrait appears only on devices that offer a Camera2 bokeh (portrait) extension -- there is no software-simulated portrait mode, and it is simply absent where the hardware does not provide it. Photo is the standard mode, Video switches to video recording, Panorama is the guided panorama mode, and HDR is the multi-exposure HDR mode. This app is not Google Camera, is not affiliated with Google, and does not contain or claim Pixel computational photography features (there is no "Night Sight" and no HDR+ here). The other photo modes (DRO, exposure and focus bracketing, fast burst, and any other vendor extensions your device offers) remain available in the chevron panel and in Settings, as upstream.
+
+  Features (from Open Camera): Camera2 API support, auto-stabilise, multitouch zoom, flash/torch, choice of focus modes, face detection, front/back cameras, video recording with resolution choice, timer, burst modes, configurable GUI, optional geotagging, external microphone support, RAW (DNG) capture, manual controls where the device supports them, and more.
+
+  Privacy: the app has no INTERNET permission, contains no analytics and no ads, and makes no network connections. Photos and videos are saved on your device (MediaStore / your chosen folder). Location is only used if you turn geotagging on.
+
+  Source code: https://github.com/spivanatalie64/acreetion-camera -- the fork is GPL v3 or later like its upstream, and the upstream release it is built from (Open Camera 1.56.2) is recorded in the README there.
+SourceCode: https://github.com/spivanatalie64/acreetion-camera
+IssueTracker: https://github.com/spivanatalie64/acreetion-camera/issues
