@@ -1,0 +1,14 @@
+Categories:
+  - Internet
+  - Email
+License: Apache-2.0
+Name: Acreetion Mail
+Summary: A full-featured email client, forked from K-9 Mail
+Description: |-
+  Acreetion Mail is a fork of K-9 Mail 26.0 (Apache License 2.0), rebranded for the AcreetionOS suite: our name, our envelope icon, and Acreetion purple as the default theme color in light and dark themes. Everything K-9 does, this does -- the fork changes the identity, not the mail engine. The About screen in the app says the same thing this description does: Acreetion Mail is a fork of K-9 Mail, and the upstream authors and license notices are kept intact.
+
+  Features (from K-9 Mail): multiple accounts with a unified inbox, IMAP and POP3 for receiving and SMTP for sending, push mail over IMAP IDLE, local and server-side search, folder management, message signatures, BCC-to-self, confirmations before sending and deleting, swipe actions, notification controls per account, OpenPGP support through an external OpenPGP provider app, and no ads. Account setup uses the standard provider autodiscovery K-9 ships; nothing is prefilled and no account or server of the developer's is configured or contacted -- you add your own mailbox, on your own provider.
+
+  Honest notes: message bodies are rendered with the mail engine's internal web view, which is upstream K-9 architecture that the fork inherits unchanged (remote images stay blocked by default, as upstream). The app is large and its first sync of a big mailbox can take a while -- that is K-9 being K-9. This listing's version numbers follow the fork's releases in this repo.
+
+  Source code: the fork is maintained in the AcreetionOS project repositories; the upstream it is built from is K-9 Mail 26.0 (tag K9MAIL_26_0) from the Thunderbird Android project, recorded in the fork's README.
