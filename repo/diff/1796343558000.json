@@ -1,0 +1,880 @@
+{
+  "repo": {
+    "description": {
+      "en-US": "The AcreetionOS F-Droid repo. Use every app with your own accounts and\nyour own servers: nothing is preconfigured with the developer's servers,\nand nothing routes through the developer's accounts."
+    },
+    "timestamp": 1796368550000
+  },
+  "packages": {
+    "org.acreetionos.adapter": {
+      "metadata": {
+        "description": {
+          "en-US": "The Acreetion Adapter lets the phone's owner see and control their own phone from their own tooling.\n\nHow it works: it is an Android accessibility service plus a small HTTP server that runs on the phone (ports 5900 and 8765) only when started from the app. Authorized tooling -- every request needs a secret token -- can ask for the phone's UI tree (the list of buttons, fields and text on screen, read through the accessibility service), a screenshot, or send input back: taps, swipes, typing and keys, sent as accessibility gestures. It can also run a command in Termux on the phone and return the result.\n\nNothing is recorded or stored by the adapter, and it does not start by itself after a reboot -- it only runs when it is started in the app. Honest limits: the connection is plain HTTP with one shared token, so it is meant for the owner's own network and their own tooling, not for exposure to the open internet. A caller with the token has full control of the phone, by design.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.adapter.3.png",
+            "sha256": "efb7631ccd08ea30ec2a767db2998a4031745f2f4e20a7fe5efb626ae84d9391",
+            "size": 2645
+          }
+        }
+      },
+      "versions": {
+        "549e3bda45b641681570888072fb0b3ee33bb3288002f1f4d294094df027ef3b": null,
+        "b48de9460ae016f318f0df674491e02c668a94702f7c40f864d5658deebac999": {
+          "added": 1796142473000,
+          "file": {
+            "name": "/acreetion-adapter.apk",
+            "sha256": "b48de9460ae016f318f0df674491e02c668a94702f7c40f864d5658deebac999",
+            "size": 30993
+          },
+          "manifest": {
+            "versionName": "2.1",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "01b26bc370f2565bdf5a76e1df8b6b9d2230a69a6a3cb712196327cde1c71bcb"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "com.termux.permission.RUN_COMMAND"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.calendar": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Calendar replaces Google Calendar. It shows your calendars from your own Nextcloud server and, if you connect it, Google Calendar -- without Google Play services anywhere in the app.\n\nHow it works: it talks to Nextcloud using CalDAV, the open calendar protocol -- it discovers your calendars on the server and reads events with standard CalDAV requests, parsing them on the phone. Google calendars are read with the Google Calendar API over plain HTTPS. A third tab embeds the Proton Calendar web app, because Proton has no API -- that tab is Proton's own website running inside the app, and the app itself never touches that data. The Proton Calendar tab is rendered with GeckoView (Mozilla's engine, bundled in the app), not the Android system WebView -- Proton has no public API. The app is about 94 MB because the Gecko engine is bundled in it.\n\nSign-in is handled once by the AcreetionServices companion app, which holds the accounts and hands this app a fresh token over a connection that never leaves the phone (127.0.0.1). If the companion is not there, the app can do its own sign-in instead.\n\nHonest limits: the app is read-only -- it displays a merged agenda (yesterday through about a month ahead) but cannot create, edit or delete events, and it has no reminders. Events are fetched fresh each time you look; nothing is synced or stored in a local database.\n\nCalendar uses whichever provider you have chosen for calendar in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The kinds for calendar include CalDAV and Google APIs, and Nextcloud, Google, and Proton are included only as deletable presets. You can delete a preset and point Calendar at your own CalDAV server instead -- for example your own Nextcloud, or Radicale or Baikal. Change the calendar provider in AcreetionServices and Calendar uses the new one. If no calendar provider is set up, Calendar's accounts screen points you to AcreetionServices to add one.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.calendar.7.png",
+            "sha256": "0d660a3df9154d32f2a6f10a00869e44bc88d39858a023d6c427d100f3d6be6a",
+            "size": 2693
+          }
+        }
+      },
+      "versions": {
+        "cd4bfa2864cf02e11f88bf0d22d306d909852c2a6035550ccc027781871a5d11": null,
+        "b5426906ae9d6978084cde3e7754744374fc606249ceea9c895f917f621925e2": {
+          "added": 1796142474000,
+          "file": {
+            "name": "/acreetion-calendar.apk",
+            "sha256": "b5426906ae9d6978084cde3e7754744374fc606249ceea9c895f917f621925e2",
+            "size": 94323884
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "1.6",
+            "versionCode": 7,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.cloud": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Cloud replaces Google Drive and Files. It is a files client for your own Nextcloud server, with Google Drive as a second backend if you connect it.\n\nHow it works: for Nextcloud it speaks WebDAV, the open file protocol -- listing folders, downloading, uploading, creating folders, moving and deleting files directly against your server (default: your own Nextcloud, and the address can be changed). For Drive it uses the Google Drive API over plain HTTPS -- no Google Play services. Files you download land in the app's own folder on the phone and open through the app's private file provider.\n\nSign-in is handled once by the AcreetionServices companion app, which holds the accounts and passes files and tokens through a connection that never leaves the phone (127.0.0.1). Without the companion, the app signs in by itself.\n\nWhat leaves the phone goes only to the server you configured -- your Nextcloud, or Google if you connected Drive. There are no analytics, no ads and no third-party servers. Honest limits: whole files are loaded into memory to move them, so extremely large files are bounded by the phone's RAM, and Drive deletes are trash-only.\n\nCloud does not have a fixed backend. It uses whichever provider you have chosen for files in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. For files the kinds include WebDAV and Google APIs, and Nextcloud and Google are included only as deletable presets. You can delete a preset and point Cloud at your own server instead -- your own Nextcloud, or a plain WebDAV server. Change the files provider in AcreetionServices and Cloud uses the new one. If no files provider is set up, Cloud's accounts screen points you to AcreetionServices to add one.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.cloud.9.png",
+            "sha256": "4721bbe84237f1856aca78f9f4296af52b03fd5a815d0147b9f8257b5565e26b",
+            "size": 2358
+          }
+        }
+      },
+      "versions": {
+        "62344e39f4346c3ca57fb1dc5981866f34832d602a2e4d6ead8f89ee84475e1b": null,
+        "5ebde76c0fbcbbbe15d26aa2fed4f140c71e1d91e3b74e7d107cfc255aa10ec1": {
+          "added": 1796142475000,
+          "file": {
+            "name": "/acreetion-cloud.apk",
+            "sha256": "5ebde76c0fbcbbbe15d26aa2fed4f140c71e1d91e3b74e7d107cfc255aa10ec1",
+            "size": 52501
+          },
+          "manifest": {
+            "versionName": "1.8",
+            "versionCode": 9,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.contacts": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Contacts replaces Google Contacts. It reads your address books from your own Nextcloud server and, if you connect it, from Google -- with no Google Play services.\n\nHow it works: Nextcloud contacts come over CardDAV, the open contacts protocol -- the app discovers your address books on the server, downloads each contact card (vCard) and parses it on the phone. Google contacts are read with the Google People API over plain HTTPS. The two sources are shown in separate tabs, not merged. Tapping call, text or email hands off to your phone, SMS or mail app.\n\nSign-in is handled once by the AcreetionServices companion app, which holds the accounts and hands over data through a connection that never leaves the phone (127.0.0.1). Without the companion, the app can sign in by itself.\n\nHonest limits: the app is read-only -- it cannot create, edit or delete contacts, and nothing is written into the phone's own contacts store. The vCard reader covers names, organizations, phone numbers and emails; addresses, photos and notes in a card are not shown.\n\nContacts uses whichever provider you have chosen for contacts in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The kinds for contacts include CardDAV and Google APIs, and Nextcloud, Google, and Proton are included only as deletable presets. You can delete a preset and point Contacts at your own CardDAV server instead -- for example your own Nextcloud, or Radicale or Baikal. Change the contacts provider in AcreetionServices and Contacts uses the new one. If no contacts provider is set up, Contacts' accounts screen points you to AcreetionServices to add one.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.contacts.6.png",
+            "sha256": "4a69ff12b4727e4510d8ae951a7eeb8436fa251907cc87adb98406bf06aeb298",
+            "size": 2605
+          }
+        }
+      },
+      "versions": {
+        "9738411ad34b255da226e014ad1e8acf37152575a212d9edd2bb74f774e36df1": null,
+        "cb2cdfa73972284c1dff6b2edbcd0fc70a3298ac5c1286e77d3813dfe8eea218": {
+          "added": 1796142475000,
+          "file": {
+            "name": "/acreetion-contacts.apk",
+            "sha256": "cb2cdfa73972284c1dff6b2edbcd0fc70a3298ac5c1286e77d3813dfe8eea218",
+            "size": 38346
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.docs": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Docs replaces Google Docs. It lists and opens documents from your own Nextcloud server and, if you connect it, Google Drive -- with no Google Play services.\n\nHow it works: it browses both backends the same way Acreetion Cloud does -- Nextcloud over WebDAV, Drive over the Google Drive API -- filtered down to document types (documents, spreadsheets, presentations, PDFs, office files). There is no editor built into the app. Editing happens where the document already lives: office files on Nextcloud open in the Nextcloud web office (Collabora) inside the app, and Google files open in Google's web editor in your browser.\n\nSign-in is handled once by the AcreetionServices companion app, which holds the accounts and passes requests through a connection that never leaves the phone (127.0.0.1). The Nextcloud web office asks for its own web sign-in once, inside the app. The Collabora/Nextcloud editor opens in GeckoView (Mozilla's engine, bundled in the app), not the Android system WebView. The app is about 94 MB because the Gecko engine is bundled in it.\n\nHonest limits: no offline editing and no editor of its own -- if the server is unreachable, documents can be downloaded but not edited.\n\nDocs uses whichever provider you have chosen for documents in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The kinds for documents include WebDAV, Google APIs, and web-tab providers, and Nextcloud, Google, and Proton are included only as deletable presets. You can delete a preset and point Docs at your own server instead -- for example your own Nextcloud, or a plain WebDAV server. Change the documents provider in AcreetionServices and Docs uses the new one. If no documents provider is set up, Docs' accounts screen points you to AcreetionServices to add one.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.docs.7.png",
+            "sha256": "3dae62143762ecca9ff1d090705eae61b69d7e0e09e1f246e8c360a7b579e634",
+            "size": 2242
+          }
+        }
+      },
+      "versions": {
+        "3895e0cdf7d43c5aeeeca94f526ae785c80115b659bb4913422ed5fbfb21ac0a": null,
+        "a4c2ec4ff6d8de0fed3c8ad01e9e4196b164f4b9177d051ad9c857dad8c14fcc": {
+          "added": 1796142476000,
+          "file": {
+            "name": "/acreetion-docs.apk",
+            "sha256": "a4c2ec4ff6d8de0fed3c8ad01e9e4196b164f4b9177d051ad9c857dad8c14fcc",
+            "size": 94335938
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "1.6",
+            "versionCode": 7,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.launcher": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Launcher is the AcreetionOS home screen -- the app Android hands your Home button to. It replaces Pixel Launcher and the Google search bar, and it is built from the LineageOS Trebuchet launcher (Launcher3, Apache-2.0) with the hard LineageOS dependencies removed, so it runs on ordinary Android 12 and up phones.\n\nHow it works: your home screen layout, folders and widgets are kept in the launcher's own database on the phone. There is no account and nothing to sign into.\n\nAt A Glance, without Google: the row at the top of the first home screen shows the live date, your next calendar event and your next alarm, all read from the phone itself -- the system clock, the on-device calendar and the alarm service. It refreshes when the time ticks or your calendar changes. There is no weather, deliberately: there is no on-device weather source that does not come from Google, and a weather web service would have to send your location off the phone.\n\nApp predictions that stay on the phone: with your permission (Usage Access), the drawer reads the system's own app-usage events from the last 7 days and scores each app by how often you open it, the time of day you tend to open it, and how recently -- all computed on the phone, with no storage of its own. Turn \"App predictions\" off in Settings and the row disappears and usage is never queried.\n\nA feed panel without Google (new in 1.4): the screen left of home, where Google Discover would sit, can show your unread articles from Miniflux -- an open source feed reader (Apache-2.0) that you run yourself -- or, in Direct RSS mode, headlines fetched straight from feed addresses you list. How it works: the launcher sends requests only to your Miniflux address (with a revocable API key you create there, never your password) or to the feed sites themselves; it saves the last batch of stories on the phone so the panel works offline. The panel is off by default and fetches nothing until you switch it on and configure it.\n\nPermissions, honestly: versions up to 1.3.1 had no INTERNET permission at all. Version 1.4 adds INTERNET (plus ACCESS_NETWORK_STATE) for the feed panel only -- a feed cannot work without fetching. Everything else in the app still works entirely on-device, there are no Google services, no analytics and no ads, and with the feed off the launcher makes no network requests. This build also carries the 1.3.1 crash hotfix: the At A Glance crash loop on first run without calendar permission, and a crash when opening Settings, are both fixed. Honest status: tested on an API 35 AOSP emulator on 2026-12-03 -- fresh install, home, At A Glance, predictions, Settings, and the feed panel exercised against live BBC and Hacker News RSS feeds, with real stories rendered in the panel and opened from it -- all passing with no crashes. It has not yet been tested on a physical device.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        }
+      },
+      "versions": {
+        "a2fb7e06330588ef5cdbc68f8bd26220d9baf2b5d8aac8b5508e6aa15732d99c": null,
+        "1f0b6aa6e8d6b0e97ec092ac048d036d5661a6918f35b06bedbd6c621630c893": {
+          "added": 1796142478000,
+          "file": {
+            "name": "/acreetion-launcher.apk",
+            "sha256": "1f0b6aa6e8d6b0e97ec092ac048d036d5661a6918f35b06bedbd6c621630c893",
+            "size": 17116642
+          },
+          "manifest": {
+            "versionName": "1.4-generic",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 31,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "android.permission.REQUEST_DELETE_PACKAGES"
+              },
+              {
+                "name": "android.permission.QUERY_ALL_PACKAGES"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.USE_BIOMETRIC"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "org.acreetionos.launcher.permission.READ_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.launcher.legacy": {
+      "metadata": {
+        "added": 1796359314000,
+        "categories": [
+          "Theming"
+        ],
+        "lastUpdated": 1796359314000,
+        "license": "Apache-2.0",
+        "name": {
+          "en-US": "Acreetion Launcher Legacy"
+        },
+        "summary": {
+          "en-US": "Acreetion Launcher for Android 5.0 and up (old devices)"
+        },
+        "description": {
+          "en-US": "Acreetion Launcher Legacy is the old-device edition of the AcreetionOS\nhome screen launcher, for Android 5.0 (API 21) and up. It is built from\nAOSP Launcher3 from Android 5.1.1 (Apache-2.0), rebranded for\nAcreetionOS, because the modern launcher (Android 12+) uses APIs that\ndo not exist on Android 5.0 -- a separate era codebase is the honest\nway to support old devices.\n\nIt is a separate package (org.acreetionos.launcher.legacy) so it can\nsit alongside the modern Acreetion Launcher and never disturbs it.\n\nIncludes At A Glance Lite as a home-screen widget: date, next calendar\nevent and next alarm, all read on-device. App predictions from the\nmodern build are NOT in this variant (the Android 5 drawer has no\nhook for them) -- deferred, not faked. No weather, same reason as the\nmodern build: no on-device, no-Google source exists.\n\nNo INTERNET permission, no Google services, no analytics, no ads.\n\nYour accounts, your servers: this launcher has no account and nothing\nto sign into, and it makes no network requests. Honest limits are stated\nin the description above."
+        },
+        "preferredSigner": "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+      },
+      "versions": {
+        "f3fb44da12782f4199cb9484078afb27e462ead530e4e561c0ac7a21f4481f9b": {
+          "added": 1796359314000,
+          "file": {
+            "name": "/acreetion-launcher-legacy.apk",
+            "sha256": "f3fb44da12782f4199cb9484078afb27e462ead530e4e561c0ac7a21f4481f9b",
+            "size": 2219939
+          },
+          "manifest": {
+            "versionName": "1.0-legacy",
+            "versionCode": 1,
+            "usesSdk": {
+              "minSdkVersion": 21,
+              "targetSdkVersion": 22
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.READ_CALENDAR"
+              },
+              {
+                "name": "android.permission.PACKAGE_USAGE_STATS"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER"
+              },
+              {
+                "name": "android.permission.SET_WALLPAPER_HINTS"
+              },
+              {
+                "name": "android.permission.VIBRATE"
+              },
+              {
+                "name": "android.permission.BIND_APPWIDGET"
+              },
+              {
+                "name": "android.permission.GET_ACCOUNTS"
+              },
+              {
+                "name": "android.permission.READ_EXTERNAL_STORAGE"
+              },
+              {
+                "name": "android.permission.BROADCAST_STICKY"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "com.android.launcher.permission.READ_SETTINGS"
+              },
+              {
+                "name": "com.android.launcher.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.legacy.permission.READ_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.legacy.permission.WRITE_SETTINGS"
+              },
+              {
+                "name": "org.acreetionos.launcher.legacy.permission.RECEIVE_LAUNCH_BROADCASTS"
+              },
+              {
+                "name": "org.acreetionos.launcher.legacy.permission.RECEIVE_FIRST_LOAD_BROADCAST"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.messages": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Messages replaces Google Messages with one app for SMS and three open chat networks -- and no RCS, on purpose.\n\nHow it works: text messages are read from, and sent through, the phone's own SMS store and radio, the standard Android way. On top of that are three chat clients written from scratch in the app: XMPP (the open Jabber protocol -- it connects directly to your XMPP server, upgrades to TLS with STARTTLS when the server offers it, and signs in with SASL), IRC (a direct socket connection to your IRC network, TLS by default), and Mattermost (your server's standard API, checked for new posts every few seconds). Chat goes straight from the phone to the servers you chose; there is no Acreetion server in the middle.\n\nHonest limits: no RCS and no MMS -- Google and the carriers keep RCS behind their own systems, so this app does plain SMS plus the open networks instead. XMPP support is basic chat and contact lists: no OMEMO encryption, no chat history sync. The app is not the phone's default SMS app; it works alongside the system one.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.messages.3.png",
+            "sha256": "59e4251b26530b40b508b3bfbdf44a76022bc7d730a2263d8b6dd39833e3391a",
+            "size": 2547
+          }
+        }
+      },
+      "versions": {
+        "b41e0331e766baddc8696c0b5923dbf58a80cf586ec5db04d028c62d6f5f0ed0": null,
+        "558fa0fbc5d71c26f8847585dbd0e6dbed09b3fc626d42c3efb065a0122f375c": {
+          "added": 1796142479000,
+          "file": {
+            "name": "/acreetion-messages.apk",
+            "sha256": "558fa0fbc5d71c26f8847585dbd0e6dbed09b3fc626d42c3efb065a0122f375c",
+            "size": 43771
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.READ_SMS"
+              },
+              {
+                "name": "android.permission.SEND_SMS"
+              },
+              {
+                "name": "android.permission.RECEIVE_SMS"
+              },
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.phone": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Phone replaces the Google Phone dialer. It is a simple dialer: a keypad, your contacts, and your recent calls.\n\nHow it works: contacts and the call log are read from the phone's own contacts and call-log storage -- the same on-device lists every dialer uses. When you dial, the app hands the number to Android's telecom system, which places the call and shows the in-call screen. The app itself has no INTERNET permission and no accounts, so nothing about your calls or contacts can leave the phone.\n\nHonest limits: it places outgoing calls only. Answering, hanging up and everything on the in-call screen belong to the system phone app, not this one. There is no contacts editing, no voicemail playback and no call blocking.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.phone.4.png",
+            "sha256": "3697da2139af702c1b906ff81a5c04c086813b4d00a4da6009f5a141b359302d",
+            "size": 2691
+          }
+        }
+      },
+      "versions": {
+        "79d2e83fc36224392fedab7b563e4559b44af3b4cbd1510e71377b5f0bc54f0c": null,
+        "71e123db6d18ef585518bbdc685c888d6e06bc60c041568fce78599e740cb51a": {
+          "added": 1796142479000,
+          "file": {
+            "name": "/acreetion-phone.apk",
+            "sha256": "71e123db6d18ef585518bbdc685c888d6e06bc60c041568fce78599e740cb51a",
+            "size": 35431
+          },
+          "manifest": {
+            "versionName": "2.1",
+            "versionCode": 4,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.CALL_PHONE"
+              },
+              {
+                "name": "android.permission.READ_CALL_LOG"
+              },
+              {
+                "name": "android.permission.READ_CONTACTS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.photos": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Photos replaces Google Photos. Your library lives on your own Immich server; Google Photos is an optional second source for importing pictures out.\n\nHow it works: the main library is Immich, the self-hosted photo server -- the app browses, searches and uploads to it using Immich's own API, talking directly to the server you configure (photos go from the phone to your server, nowhere else). The Google side uses Google's official Picker: you pick photos in Google's own picker page, shown inside the app in a Mozilla Gecko browser view, and only the photos you picked are downloaded. Uploads to Google are one-way, of files you choose.\n\nSign-in details are kept in the app; Immich uses an API key from your Immich account. Honest limits: there is no on-device gallery -- the app does not read the phone's photo library and does not back anything up in the background. It has no albums, editing or sharing, and videos are not played back in the app yet.\n\nPhotos uses whichever provider you have chosen for photos in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The provider kind for photos is Immich, included as a deletable preset. You can delete a preset and point Photos at your own Immich server instead. Change the photos provider in AcreetionServices and Photos uses the new one. Photos keeps its own sign-in screen as a fallback and as the way to reach the Google Picker.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.photos.6.png",
+            "sha256": "3e466a318126dd1f5991ce89d2c82227d486f436f50b95b941155c64fb94d176",
+            "size": 2737
+          }
+        }
+      },
+      "versions": {
+        "6c9bf81a9e960af659a3da85df77edca28344b1a1e86ae9a1f68aa6eb0e17ca4": null,
+        "7a7d668285f4f50c5c00d2a7800aeae92fad9eea49d3397be9f96ca000a83529": {
+          "added": 1796142487000,
+          "file": {
+            "name": "/acreetion-photos.apk",
+            "sha256": "7a7d668285f4f50c5c00d2a7800aeae92fad9eea49d3397be9f96ca000a83529",
+            "size": 94331519
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.postdrip": {
+      "metadata": {
+        "description": {
+          "en-US": "Postdrip is the phone client for your own Postdrip post scheduler -- a small self-hosted tool, not a social network and not a Google replacement.\n\nHow it works: all of the work happens on the server. The server keeps a queue of posts, generates draft posts from a list of topics and verified facts, and publishes on a schedule (posts go out spaced through the day, at most a set number per day). This app is a window into that queue: it talks to the server's API over your own connection (the server address and API token are entered in the app's Settings -- it ships unconfigured) to view, add and delete queued posts, add topics, and check status.\n\nNothing is posted from the phone itself, and the app does nothing in the background -- close it and it stops. Your post text and topics go only to the server you configured.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.postdrip.3.png",
+            "sha256": "b5c5ff799a1419c99f66c857054a1f0a748e201c97c1cbee5b6905ffce0de6a4",
+            "size": 2618
+          }
+        }
+      },
+      "versions": {
+        "36f3df6654e19a6a8e570da6490b0c8ac889a686ff5784cac548399f2e6d1234": null,
+        "294981508612b481cb120701afe60dcfab1c93fef38c6dc7e83bcc143750305d": {
+          "added": 1796142488000,
+          "file": {
+            "name": "/acreetion-postdrip.apk",
+            "sha256": "294981508612b481cb120701afe60dcfab1c93fef38c6dc7e83bcc143750305d",
+            "size": 25680
+          },
+          "manifest": {
+            "versionName": "0.2.1",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "e2629f505c90ac2e8bf988aced3aaf5809b68dfdeacaefd4d02ff4f75e0da5bc"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.services": {
+      "metadata": {
+        "description": {
+          "en-US": "AcreetionServices is the companion the rest of the suite runs on. It does, locally on the phone, the one job Google Play services does for Google's apps: it holds the sign-ins, so the other apps do not each need your passwords.\n\nHow it works: you sign in once here -- Google (with the standard OAuth flow, in your browser; the bundled public installed-app client ID, or your own Desktop-app OAuth client ID if you enter one in the app), your Nextcloud server, and your Immich server. The service keeps those tokens in its own private app storage on the phone and runs a small relay that listens only on the phone itself (127.0.0.1, port 18765 -- nothing on your network can reach it). When a suite app needs your files, calendar or contacts, it asks the relay; the service attaches the right credentials and makes the request to Google, Nextcloud or Immich, and hands the result back. The suite apps never see your passwords.\n\nIt starts itself after a reboot and otherwise stays out of the way. Honest limits: your tokens are kept in the app's private storage, protected by Android's app sandbox rather than by separate encryption, and the relay trusts other apps on the same phone -- it is built for one person's phone, not a shared device.\n\nAcreetionServices is where the backends for the whole suite are set up, as providers. A provider is a named entry with a kind, a server address, and a sign-in. The kinds are WebDAV, CalDAV, CardDAV, Google APIs, Immich, and web-tab providers. Nextcloud, Google, Immich, and Proton are included only as presets -- ready-made entries you can edit or delete, not fixed choices. You can delete any preset, add your own provider, and point a kind at your own server -- your own Nextcloud, a plain WebDAV server, Radicale or Baikal for calendar and contacts, or your own Immich. You also pick, per category -- files, documents, calendar, contacts, and photos -- which provider each app uses, so the categories do not all have to live in the same place. If you delete a provider, it is removed from the apps that used it, and those apps show how to add one instead. A written Acreetion Provider spec describes the format, so future provider apps for new protocols can be added the same way.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.services.6.png",
+            "sha256": "2bc2c66f656cf6b07744d224d2896445c7072b5f6d1100238a5bdd8dd0088e3c",
+            "size": 4535
+          }
+        }
+      },
+      "versions": {
+        "154fb4d306bbcf41cad0fc0c2f371cf9536e5ddde9c33e32f8af3a91392928c7": null,
+        "7d2548d12ddf3fe2d599d9cd3f323558392a814fd32baaa947968e35834e99fc": {
+          "added": 1796142489000,
+          "file": {
+            "name": "/acreetion-services.apk",
+            "sha256": "7d2548d12ddf3fe2d599d9cd3f323558392a814fd32baaa947968e35834e99fc",
+            "size": 55603
+          },
+          "manifest": {
+            "versionName": "1.5",
+            "versionCode": 6,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.tty": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion TTY is a small terminal watcher. It lets you follow a live terminal session -- for example a build running in tmux on your own computer or server -- from the phone.\n\nHow it works: it connects to your machine over SSH (the encrypted protocol every Linux server speaks), with the host, user and password you enter. It lists your tmux windows, then re-reads the visible text of the pane you picked every couple of seconds and shows it in a plain monospace view. That is the whole trick: the session lives on your machine, and the phone just keeps asking what is on its screen.\n\nHonest limits: it is a watcher, not a terminal -- you cannot type into the session or run commands from it. It uses password sign-in only, and it does not verify the server's host key, so it is meant for your own machines on networks you trust.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.tty.3.png",
+            "sha256": "719f2c3fef2c40c3c98477f9d32c9e388ae5aa1b8862c5cca1f3ccaeaf5e34cc",
+            "size": 2210
+          }
+        }
+      },
+      "versions": {
+        "9692bcf2fd11024e2975f995e5a8931d1aa634e378cd44999a2bcf9d9a4b00be": null,
+        "0e745fa02951d8c5fb34b435d6c6f1cd79ecea5087c2fb1b92150ca6fc232b2b": {
+          "added": 1796142489000,
+          "file": {
+            "name": "/acreetion-tty.apk",
+            "sha256": "0e745fa02951d8c5fb34b435d6c6f1cd79ecea5087c2fb1b92150ca6fc232b2b",
+            "size": 256583
+          },
+          "manifest": {
+            "versionName": "1.2",
+            "versionCode": 3,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.tube": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Tube replaces the YouTube app. With your own Acreetionious (Invidious) instance it is a fully native client: it talks to the instance's API directly and plays videos in the platform media player -- no web view of any kind. Without an instance, YouTube and YouTube Music web pages are rendered with GeckoView, Mozilla's browser engine bundled in the app -- never the Android system WebView.\n\nHow it works: pick your provider in Tube's Provider setting. Acreetionious: the app fetches popular/search results from {your instance}/api/v1, and streams play natively. YouTube web: the mobile sites (m.youtube.com, music.youtube.com) load in a bundled GeckoView (the same Mozilla engine Acreetion Photos uses); if you sign in, the session stays in the app's Gecko profile on your phone. Links to YouTube stay inside; links elsewhere are handed to your real browser. There is no YouTube app and no Google Play services. The app is about 94 MB because the Gecko engine is bundled in it.\n\nHonest limits, stated plainly: this one does talk to Google -- it is a window onto YouTube's own service, because there is no other YouTube library to show. What it removes is the app and its Play services machinery around the videos, not YouTube itself. (For a YouTube front end that keeps your browser away from Google entirely, see Acreetionious.) It has no downloads, no ad blocking and no background play.\n\nTube is the one app in the suite whose provider is switched in Tube itself, not in AcreetionServices. You can choose between the YouTube web provider and an Acreetionious instance. YouTube web is the preset; you can replace it by entering the address of an Acreetionious instance you choose -- for example one you run yourself -- and Tube will use that instance instead. Change the setting back at any time to return to YouTube web.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.tube.5.png",
+            "sha256": "35f9f5889e36d9a47ec02d32e01528063c9352f74e7d99cf01ef3628f563a3cf",
+            "size": 2101
+          }
+        }
+      },
+      "versions": {
+        "f609d83b32c5760edf655482c8e72b1132d4141c75f13e286b5fb6ea0a8fb14f": null,
+        "cd085aef03ff5892941c666940084a3f9c9ed5632a1429b4223b08d261efb082": {
+          "added": 1796142490000,
+          "file": {
+            "name": "/acreetion-tube.apk",
+            "sha256": "cd085aef03ff5892941c666940084a3f9c9ed5632a1429b4223b08d261efb082",
+            "size": 94315916
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "1.4",
+            "versionCode": 5,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "org.acreetionos.view3d": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Viewer is a small 3D model viewer. It is not a Google replacement -- it is here because it is part of the family.\n\nHow it works: you open a model file from the phone's storage, and the app reads and renders it entirely on the device, with OpenGL. It understands GLB (binary glTF), STL (binary and text) and OBJ files: it parses the geometry itself, works out smooth shading where a file has none, and centres and scales the model to fit the screen. Drag to orbit, pinch to zoom.\n\nThe app has no permissions at all -- no INTERNET permission, no storage permission (files come through Android's document picker) -- so a model you open goes nowhere. Honest limits: no textures or materials, no animation, and very large models are limited by the phone's memory, since the whole file is loaded at once.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.view3d.2.png",
+            "sha256": "6c36e0c5e8f1ca8e3268047bbe0aa2ae5498132bc5422a7e876fafec924ac7dd",
+            "size": 2855
+          }
+        }
+      },
+      "versions": {
+        "f01b8ddc0ad825a4d9f6ad377da992b789ea0e10e94e8f1cca2bb961f9b1a468": null,
+        "c1911476e485b7cc91d90877d4b60e8b6382be7193fbda165fc268855a39ae19": {
+          "added": 1796142490000,
+          "file": {
+            "name": "/acreetion-view3d.apk",
+            "sha256": "c1911476e485b7cc91d90877d4b60e8b6382be7193fbda165fc268855a39ae19",
+            "size": 27586
+          },
+          "manifest": {
+            "versionName": "1.1",
+            "versionCode": 2,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "324ba0707de83284cfac35ea1efcc63f4f44bfcaedbbcf04a7812d1d5074aba8"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "org.acreetionos.watch": {
+      "metadata": {
+        "description": {
+          "en-US": "Acreetion Watch is a remote screen viewer: it shows the screen of your own computer or server on the phone, so you can watch, for example, a desktop session or a build machine from the couch.\n\nHow it works: it speaks VNC (the RFB protocol), the long-standing open standard for remote screens. You give it a host, port and password; it connects, proves the password with VNC's challenge-response (the password itself is never sent), and then just receives pictures of the remote screen and draws them. Pinch to zoom, drag to look around, or pop the picture into a small floating window. A background service keeps the connection alive and reconnects if the network drops.\n\nHonest limits: it is view-only by design -- the app contains no code to send mouse or keyboard input, so you can watch a machine but not drive it from here. VNC's own encryption is old-fashioned, so it is meant for your own network or a VPN, not the open internet.\n\nYour accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else's server, and nothing routes through the developer's accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android's app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/icons/org.acreetionos.watch.8.png",
+            "sha256": "222ecc4940e6f94f5f6d7492fb153af83ed8e3829f814ce114e1aecd547fbd53",
+            "size": 3236
+          }
+        }
+      },
+      "versions": {
+        "c485c5e88350a6910bef042998d132271d3dc3a76035e5cbee71965e77fec8ad": null,
+        "39ce11dc205d99a1378607fda4afa4d42c6f37f166310e6f75566722d184fc83": {
+          "added": 1796142491000,
+          "file": {
+            "name": "/acreetion-watch.apk",
+            "sha256": "39ce11dc205d99a1378607fda4afa4d42c6f37f166310e6f75566722d184fc83",
+            "size": 34646
+          },
+          "manifest": {
+            "versionName": "1.7",
+            "versionCode": 8,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 29
+            },
+            "signer": {
+              "sha256": [
+                "f398f36fb62a669d17b80bc73c476bb12d2a33a9405d89ca86012384837f4834"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
