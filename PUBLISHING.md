@@ -56,6 +56,30 @@ show cache behaviour, and this repo's worst failure was invisible locally.
 If the edge still serves the previous index (timestamp unchanged), wait
 for the cache/deploy to roll and re-run until it passes.
 
+## Rule 5 -- after the edge check passes, regenerate the app lists
+
+The app lists on the ROM site (natalies-rom.nataliespiva.us/apps) and on
+this repo's site root (fdroid.acreetionos.org) are generated from the
+repo index by `gen-applist.py` -- never hand-edited (Natalie's rule,
+2026-12-06: new apps must appear on the websites automatically).
+
+Once `verify-edge.py` passes for a publish, run:
+
+```
+python3 gen-applist.py
+```
+
+It renders both pages from the live index, deploys them (ROM site via
+Cloudflare Pages; the root page via the PC clone, in its own commit --
+root-page commits stay separate from APK/index commits), and verifies
+both live pages against the index before it calls itself done. A publish
+is **not done** until the app lists are regenerated, or a
+`gen-applist.py --check` run confirms they already match the live index.
+A safety-net cron on the VM also runs `--check` every 3 hours and
+redeploys only what is stale; its log is `applist-live.log`. If the
+generator fails loud (index unreachable or unparseable), it changes
+nothing -- fix the index problem first, then re-run it.
+
 ## How a publish runs today (2026-12-04 state)
 
 1. Stage the signed APK in the maintainer tree (`~/workspace/fdroid-repo`)
@@ -68,6 +92,9 @@ for the cache/deploy to roll and re-run until it passes.
 4. Sync `repo/` (+ any root docs) to the PC clone of this repo, review
    `git status`, commit, push (never force-push).
 5. Run `python3 verify-edge.py` until it passes against the live edge.
+6. Regenerate the app lists (Rule 5): `python3 gen-applist.py`, or
+   confirm with `python3 gen-applist.py --check` that both websites
+   already match the live index.
 
 ## Incident record -- 2026-12-04, "Hash not matching"
 
