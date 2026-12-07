@@ -1,0 +1,12 @@
+Categories:
+  - Reading
+  - Office
+License: Apache-2.0
+Name: Acreetion PDF Search
+Summary: Search any PDF by the numbers -- every hit listed by its page
+Description: |-
+  Acreetion PDF Search is the Android counterpart of the PDF Page Search program for the desktop. Open any PDF from your device and everything is by the numbers: every page is shown as "Page X of N", you can jump straight to a page by its number, and you can search any word, phrase, or number string (for example "20 mg/ml") and get every hit listed as "Page X" with a snippet of the text around the match. Tap a hit to jump to that page, with the match highlighted on the rendered page. You can also export a copy of the document with "Page X of N" stamped at the bottom of every page.
+
+  Fully offline: the app has no INTERNET permission at all -- check its permission list. Files stay on your device, there is no account, and there is no telemetry. Text indexing runs on the device when a document opens (with a progress readout), so large documents -- a 112-page formulary guide is the design case -- open and search without hanging the interface.
+
+  Page rendering uses the Android platform PdfRenderer; text extraction and indexing use PDFBox-Android, which is licensed under the Apache License, Version 2.0. All credit for the PDF text engine stays with the PDFBox developers and contributors.
