@@ -1,0 +1,18 @@
+Categories:
+  - Writing
+  - System
+License: Unknown
+Name: Acreetion Keyboard
+Summary: Gboard-style keyboard on the FUTO engine -- fully offline, on-device voice included
+Description: |-
+  Acreetion Keyboard gives you the Gboard experience -- its layout, suggestion strip, toolbar, symbol pages and light and dark styling -- on top of the FUTO Keyboard engine. It is a fork of FUTO Keyboard (upstream: gitlab.futo.org/keyboard/latinime, pinned at commit e9f169b2b9cb613572224c62608de280b47c55d2). All credit for the typing engine stays with the FUTO developers and contributors; the fork changes the package, name, icon and default theme, adjusts the symbol layouts to Gboard's arrangement, and adds the Online services settings page described below. The code is under the FUTO Source First License 1.1, which is source-available, not open source (that is why the License field above cannot name it -- the F-Droid license list has no entry for it).
+
+  Offline only, by design: this app has no INTERNET permission at all -- check its permission list. Typing, suggestions, autocorrect, glide typing, emoji, clipboard history and voice all work with the radio off. There is no account, no telemetry, and no update checker phoning home; updates arrive through this F-Droid repo. Verified on an emulator with airplane mode on: typing, suggestions and voice input all worked with connectivity disabled.
+
+  Voice typing is built in, not a separate app: FUTO's Whisper model (tiny.en, FUTO's ACFT fine-tune, q8_0 GGML, about 43.5 MB) is bundled inside the APK and runs fully on-device. It is stored compressed in the APK and extracted to the app's private storage the first time voice input runs, then memory-mapped from there. Honest limits: only the English tiny model is bundled -- larger and multilingual Whisper models are NOT included (that keeps the APK under this repo's file size limit); voice models for other languages can still be imported as files, offline, in Languages & Models. In the emulator gate the voice panel reached its listening state offline with the model loaded; a spoken-words dictation proof needs a real microphone, so that last step is verified on a physical device, not claimed here.
+
+  The toolbar contains only features that are real on this engine: clipboard history, emoji, settings, themes, keyboard modes, language switching, undo/redo and text editing, plus the microphone for voice input. There are no Translate, GIF or sticker search, or Google search entries -- the backend has no such functions, so they are not shown. The symbol and number pages follow Gboard's arrangement. Settings keep FUTO's own organization, rebranded as Acreetion Keyboard -- they are not arranged like Gboard's settings.
+
+  Online services tab: the settings include a page listing OpenAI, Anthropic, Google, Mistral and Groq where you may store your own API key (and an optional endpoint) for each. It is empty by default, nothing is prefilled, and no provider is selected. The keyboard itself never uses these values -- it cannot, it has no internet permission. The page exists as the designated place for any future optional online feature, which would only ever use a provider you configured, with your key, when you invoke it.
+
+  This build is arm64-only (that keeps it under the repo's 100 MB file limit). Glide typing uses FUTO's swipe engine with its bundled on-device language model; glide could not be exercised in the emulator gate (the emulator's input path cannot inject a continuous glide gesture), so glide is device-verified, not emulator-verified.
