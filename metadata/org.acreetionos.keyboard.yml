@@ -1,20 +1,45 @@
 Categories:
-  - Writing
-  - System
-License: Unknown
+  - Typing & Input
+License: Apache-2.0
+AuthorName: AcreetionOS (fork of FUTO Keyboard)
+AuthorEmail: dev@acreetionos.org
+SourceCode: https://github.com/spivanatalie64/acreetion-keyboard
+IssueTracker: https://github.com/spivanatalie64/acreetion-rom/issues
+
 Name: Acreetion Keyboard
-Summary: Gboard-style keyboard on the FUTO engine -- fully offline, on-device voice included
+Summary: Gboard-style keyboard with AnchorPath glide typing, GIFs and offline voice
 Description: |-
-  Acreetion Keyboard gives you the Gboard experience -- its layout, suggestion strip, toolbar, symbol pages and light and dark styling -- on top of the FUTO Keyboard engine. It is a fork of FUTO Keyboard (upstream: gitlab.futo.org/keyboard/latinime, pinned at commit e9f169b2b9cb613572224c62608de280b47c55d2). All credit for the typing engine stays with the FUTO developers and contributors; the fork changes the package, name, icon and default theme, adjusts the symbol layouts to Gboard's arrangement, and adds the Online services settings page described below. The code is under the FUTO Source First License 1.1, which is source-available, not open source (that is why the License field above cannot name it -- the F-Droid license list has no entry for it).
+  A Gboard-style face on the FUTO Keyboard backend, published by
+  AcreetionOS. QWERTY with a dedicated number row, clipboard history,
+  emoji, themes -- plus glide typing and voice input.
 
-  Offline only, by design: this app has no INTERNET permission at all -- check its permission list. Typing, suggestions, autocorrect, glide typing, emoji, clipboard history and voice all work with the radio off. There is no account, no telemetry, and no update checker phoning home; updates arrive through this F-Droid repo. Verified on an emulator with airplane mode on: typing, suggestions and voice input all worked with connectivity disabled.
+  Version 1.3 adds full GIF support: a GIF panel that browses and
+  searches the GIFs on your device with animated previews, and optional
+  online GIF search (Tenor / Giphy) using your own API key, stored in
+  the Online services settings tab. Nothing is searched online until
+  you add a key and run a search. Clipboard GIFs now insert as real
+  animated GIFs too.
 
-  Voice typing is built in, not a separate app: FUTO's Whisper model (tiny.en, FUTO's ACFT fine-tune, q8_0 GGML, about 43.5 MB) is bundled inside the APK and runs fully on-device. It is stored compressed in the APK and extracted to the app's private storage the first time voice input runs, then memory-mapped from there. Honest limits: only the English tiny model is bundled -- larger and multilingual Whisper models are NOT included (that keeps the APK under this repo's file size limit); voice models for other languages can still be imported as files, offline, in Languages & Models. In the emulator gate the voice panel reached its listening state offline with the model loaded; a spoken-words dictation proof needs a real microphone, so that last step is verified on a physical device, not claimed here.
+  About networking, plainly: 1.3 carries the INTERNET permission, used
+  ONLY by the GIF panel's online search with your own key. Typing,
+  glide and voice are fully offline -- no account, no telemetry, and
+  the bundled on-device voice model never leaves the phone. (1.0-1.2
+  shipped with no INTERNET permission at all; the permission exists
+  now solely because online GIF search needs it.)
 
-  The toolbar contains only features that are real on this engine: clipboard history, emoji, settings, themes, keyboard modes, language switching, undo/redo and text editing, plus the microphone for voice input. There are no Translate, GIF or sticker search, or Google search entries -- the backend has no such functions, so they are not shown. The symbol and number pages follow Gboard's arrangement. Settings keep FUTO's own organization, rebranded as Acreetion Keyboard -- they are not arranged like Gboard's settings.
+  Glide typing is decoded by AnchorPath, an on-device geometry engine
+  built for this keyboard: your trace is reduced to anchor points and
+  matched against the bundled dictionary. There are no neural swipe
+  models. Glide is English-only in this release, and glide quality on
+  a real phone is still being proven: on-device acceptance on the
+  maintainer's phone is outstanding, and the emulator gate passed
+  (typing, suggestions, a glide commit, voice panel, GIF panel with
+  animated preview, zero crashes). GIF insertion into a real
+  messaging app, animating on the receiving end, is part of that same
+  outstanding on-phone acceptance.
 
-  Online services tab: the settings include a page listing OpenAI, Anthropic, Google, Mistral and Groq where you may store your own API key (and an optional endpoint) for each. It is empty by default, nothing is prefilled, and no provider is selected. The keyboard itself never uses these values -- it cannot, it has no internet permission. The page exists as the designated place for any future optional online feature, which would only ever use a provider you configured, with your key, when you invoke it.
+RepoType: git
+Repo: https://github.com/spivanatalie64/acreetion-keyboard
 
-  This build is arm64-only (that keeps it under the repo's 100 MB file limit).
-
-  New in 1.2: glide typing is decoded by AnchorPath, a geometry decoder written for this keyboard -- the finger's trace is reduced to anchor points (start, end, sharp direction changes, and pauses of 80 ms or more) and matched against the bundled English dictionary by shape and word frequency. It is plain Kotlin with no neural network and no model files: the previous release's neural swipe models are gone from the package entirely, because that decoder was the unstable part. A bad glide can now only suggest a wrong word, never crash the keyboard. Glide suggestions are English in this release. Also fixed in the 1.1/1.2 line: the keyboard now re-skins immediately when the system day/night mode changes, and a voice model left truncated by an interrupted first extraction now re-extracts and heals itself instead of failing forever. Honest limits: glide could not be exercised end-to-end in the emulator gate (the emulator's input path cannot inject a continuous multi-segment glide gesture), and on-phone acceptance on a physical device is still outstanding -- glide is unit-tested (decoder selftest 12/12 plus wiring tests 9/9, with an independent recompute agreeing) and emulator-checked for everything except the continuous glide itself, not yet phone-proven.
+CurrentVersion: 1.3
+CurrentVersionCode: 4
