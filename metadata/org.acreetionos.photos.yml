@@ -8,7 +8,9 @@ Description: |-
 
   How it works: the main library is Immich, the self-hosted photo server -- the app browses, searches and uploads to it using Immich's own API, talking directly to the server you configure (photos go from the phone to your server, nowhere else). The Google side uses Google's official Picker: you pick photos in Google's own picker page, shown inside the app in a Mozilla Gecko browser view, and only the photos you picked are downloaded. Uploads to Google are one-way, of files you choose.
 
-  Sign-in details are kept in the app; Immich uses an API key from your Immich account. Honest limits: there is no on-device gallery -- the app does not read the phone's photo library and does not back anything up in the background. It has no albums, editing or sharing, and videos are not played back in the app yet.
+  Sign-in details are kept in the app; Immich uses an API key from your Immich account.
+
+  New in 1.6: an on-device gallery. The Device tab reads the phone's own photo and video library through MediaStore, grouped by album (bucket), with thumbnails. Videos play inside the app on a real playback surface with media controls. Share hands a photo or video to any app you pick, and Edit hands it to an editor app if one is installed (the app says so plainly when none is). The on-device library is read-only and never leaves the phone. Honest limits: the app does not back anything up in the background, and the Immich side still has no in-app editing. Proof level: emulator-proven with planted photos and videos in multiple albums (album listing, video surface, share chooser all exercised); on-phone acceptance is still owed.
 
   Photos uses whichever provider you have chosen for photos in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The provider kind for photos is Immich, included as a deletable preset. You can delete a preset and point Photos at your own Immich server instead. Change the photos provider in AcreetionServices and Photos uses the new one. Photos keeps its own sign-in screen as a fallback and as the way to reach the Google Picker.
 
