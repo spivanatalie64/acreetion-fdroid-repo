@@ -8,7 +8,7 @@ Description: |-
 
   The pack speaks the standard launcher icon-pack interfaces (appfilter.xml and drawable.xml mappings), so launchers that support icon packs -- including Acreetion Launcher and Lawnchair -- can apply it. The initial mapping covers 10 common app components; it is a first-pass set and will grow.
 
-  Version 0.2 checks and presents the icons in Material 3 / Material You adaptive shapes alongside the Eclipse 0.2 Material 3 release.
+  Version 0.3 is the current release, paired with Eclipse 0.3. Version 0.2 checks and presents the icons in Material 3 / Material You adaptive shapes alongside the Eclipse 0.2 Material 3 release.
 
   The pack itself has no permissions, no network access, and does nothing but provide icons to your launcher.
 
