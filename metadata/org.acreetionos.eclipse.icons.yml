@@ -4,11 +4,11 @@ License: Unknown
 Name: Acreetion Eclipse Icons
 Summary: The Material glyph icon pack from Acreetion Eclipse, for your launcher
 Description: |-
-  Acreetion Eclipse Icons is the icon pack that belongs to Acreetion Eclipse. It packages the exact glyphs used in the Eclipse prototype and app -- 13 icons drawn from Google's Material Design / Material Symbols glyph set (music note, bolt, call, call-end, timer, bell, chat, camera, play, pause, skip next, skip previous, and the Eclipse ring) -- converted to Android vector drawables and shipped as adaptive icons.
+  Acreetion Eclipse Icons is the icon pack that belongs to Acreetion Eclipse. It began as the exact glyphs used in the Eclipse prototype and app -- 13 icons drawn from Google's Material Design / Material Symbols glyph set -- and 0.4 grows it into the full pack: 291 adaptive icons in the same Material style, converted to Android vector drawables.
 
-  The pack speaks the standard launcher icon-pack interfaces (appfilter.xml and drawable.xml mappings), so launchers that support icon packs -- including Acreetion Launcher and Lawnchair -- can apply it. The initial mapping covers 10 common app components; it is a first-pass set and will grow.
+  The pack speaks the standard launcher icon-pack interfaces (appfilter.xml and drawable.xml mappings), so launchers that support icon packs -- including Acreetion Launcher and Lawnchair -- can apply it.
 
-  Version 0.3 is the current release, paired with Eclipse 0.3. Version 0.2 checks and presents the icons in Material 3 / Material You adaptive shapes alongside the Eclipse 0.2 Material 3 release.
+  Version 0.4 is the current release: the full pack -- 291 adaptive icons with 288 appfilter entries, replacing the 13-glyph first-pass set of 0.1-0.3. Version 0.3 was paired with Eclipse 0.3. Version 0.2 checks and presents the icons in Material 3 / Material You adaptive shapes alongside the Eclipse 0.2 Material 3 release.
 
   The pack itself has no permissions, no network access, and does nothing but provide icons to your launcher.
 
