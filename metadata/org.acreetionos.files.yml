@@ -1,0 +1,15 @@
+Categories:
+  - System
+License: Unknown
+Name: Acreetion Files
+Summary: A Material 3 file manager built around root folders
+Description: |-
+  Acreetion Files is the Material 3 version of the old "Root folders" file manager screen. The home screen is your root folders: a featured Internal storage card with real on-device usage (used / total from the device, with DCIM & Pictures, Movies, Music and Downloads sizes), plus cards for Downloads and any removable volumes (microSD / USB) the device actually reports.
+
+  Tap a root to browse real files: folder navigation with breadcrumbs and back, real file and folder rows with size and date, search within the current folder, sorting by name, size or date, and a grid/list toggle. Files open in the app that handles them.
+
+  Add your own roots with the "Add root" button: pick any folder with the system picker and Acreetion Files keeps that access for next time. Added roots can be renamed, pinned and removed, and pinning is remembered.
+
+  Browsing Internal storage and Downloads uses Android's all-files access, which the app asks for with an on-screen card explaining why; folders added through the picker work without it. There are no accounts, no network permission, and no analytics.
+
+  Honest limits for 0.1: the Nextcloud root shown in the design prototype is not in this version yet, and the usage breakdown counts the main shared folders (it is capped while walking very large trees, so it can undercount).
