@@ -1,0 +1,16 @@
+Categories:
+  - System
+License: Unknown
+Name: Acreetion Drawer
+Summary: A Messenger-style media picker drawer that can also answer system pick intents
+Description: |-
+  Acreetion Drawer is the photo and video drawer from a chat screen, as its own app: a draggable bottom sheet with an "All photos" album picker on the left, an HD Off/On pill on the right, and a three-column grid of your real photos and videos from the device media store, newest first. Videos show a play overlay and a duration badge. Tap photos and videos to select them with numbered badges, then send them back to the app that asked.
+
+  Version 0.2 makes Drawer a system picker replacement as far as Android allows a regular app to be one. It registers a dedicated picker activity for ACTION_PICK, ACTION_GET_CONTENT, ACTION_OPEN_DOCUMENT and android.provider.action.PICK_IMAGES, honours EXTRA_ALLOW_MULTIPLE, EXTRA_MIME_TYPES and EXTRA_PICK_IMAGES_MAX, and returns results the standard way: a single Uri as data, multiple items as ClipData, with read grants for the caller, RESULT_OK on send and RESULT_CANCELED on dismiss. Launched as a picker it opens straight into the drawer.
+
+  Honest limit, stated plainly: a regular app cannot unilaterally replace the built-in Android Photo Picker on stock Android -- that picker lives inside the system MediaProvider module and the platform routes ACTION_PICK_IMAGES to it. What Drawer can do is appear in choosers for pick intents, be chosen as the default handler where Android offers "Always", and be the picker on AcreetionOS where the platform picker can be configured. It does not claim otherwise.
+
+  There are no accounts, no network permission, and no analytics. Drawer reads the device media store locally; the HD toggle is a flag for the sending app (original file vs compressed) and does not re-encode anything in the picker.
+
+  Website: https://drawer.acreetionos.org
+WebSite: https://drawer.acreetionos.org
