@@ -1,0 +1,16 @@
+Categories:
+  - System
+License: Unknown
+Name: Acreetion Eclipse
+Summary: A unique five-slot status halo for the Pixel 10 camera, in Material 3
+Description: |-
+  Acreetion Eclipse is a dynamic-island-style overlay designed from scratch for the Pixel 10 -- it is 100% unique, not an iPhone clone. Instead of one black pill, Eclipse draws a living ring of light around the Pixel 10's single centre punch-hole camera, flanked by four pill slots in one row at the same time: a far-left single pill, a left double pill, the centre camera ring, a right double pill, and a far-right single pill. Active moments dock into those slots simultaneously: music takes the left double (previous track in the left single, play/pause in the right single), charging and timers and notifications take the next free slot, and an incoming call takes over all four pills (decline on the far left, caller and call state in the doubles, accept/end on the far right). The centre ring's arc shows timer, charging, or music progress.
+
+  Version 0.2 restyles the app in Material 3 (Material You): dynamic colour from your wallpaper where available, with the built-in accent presets as fallback, M3 typography, shapes, switches, sliders and cards in the settings screen. Settings let you pick the accent, the form (Corona, Droplet, or Ribbon), glow, breathing, the at-rest ring, and the camera height so the ring lines up exactly with your phone's punch-hole.
+
+  How it works: a foreground overlay service draws over the top of the screen, a notification listener picks up notifications, media sessions, and timer apps, and phone-state callbacks drive the call layout. Eclipse asks for the overlay permission, notification access, notifications, and phone-state permissions for exactly those jobs, and for the answer-calls permission so the accept pill can answer. There are no accounts and no analytics.
+
+  Honest limits, stated plainly: Eclipse was built for the Pixel 10's centred punch-hole; the camera-height slider exists because the ring's default height is an estimate that you tune once on your own phone. The timer arc cannot show a fraction of the whole timer because a timer notification does not expose the original duration. Caller name shows as "Incoming call" -- Android does not expose the number to this app. In the five-slot layout there is a previous-track pill but no next-track pill yet.
+
+  Website: https://eclipse.acreetionos.org
+WebSite: https://eclipse.acreetionos.org

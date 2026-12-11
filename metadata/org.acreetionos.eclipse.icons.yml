@@ -1,0 +1,16 @@
+Categories:
+  - Themes
+License: Unknown
+Name: Acreetion Eclipse Icons
+Summary: The Material glyph icon pack from Acreetion Eclipse, for your launcher
+Description: |-
+  Acreetion Eclipse Icons is the icon pack that belongs to Acreetion Eclipse. It packages the exact glyphs used in the Eclipse prototype and app -- 13 icons drawn from Google's Material Design / Material Symbols glyph set (music note, bolt, call, call-end, timer, bell, chat, camera, play, pause, skip next, skip previous, and the Eclipse ring) -- converted to Android vector drawables and shipped as adaptive icons.
+
+  The pack speaks the standard launcher icon-pack interfaces (appfilter.xml and drawable.xml mappings), so launchers that support icon packs -- including Acreetion Launcher and Lawnchair -- can apply it. The initial mapping covers 10 common app components; it is a first-pass set and will grow.
+
+  Version 0.2 checks and presents the icons in Material 3 / Material You adaptive shapes alongside the Eclipse 0.2 Material 3 release.
+
+  The pack itself has no permissions, no network access, and does nothing but provide icons to your launcher.
+
+  Website: https://eclipse.acreetionos.org
+WebSite: https://eclipse.acreetionos.org
