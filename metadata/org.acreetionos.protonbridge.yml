@@ -1,0 +1,41 @@
+Categories:
+  - Internet
+License: GPL-3.0-only
+Name: Acreetion Proton Bridge
+Summary: Proton Mail Bridge running on your phone -- local IMAP and SMTP for your mail app
+Description: |-
+  Acreetion Proton Bridge is the Proton Mail Bridge (upstream
+  ProtonMail/proton-bridge, GPL-3.0-only) ported to Android. The bridge
+  itself runs on your phone, inside this app's own private sandbox --
+  there is no server and nothing routes through anyone else's computer.
+  You sign in to your own Proton account in the app, and the bridge then
+  offers your mail to a mail app on the same phone over local IMAP
+  (127.0.0.1 port 1143) and SMTP (127.0.0.1 port 1025), both with
+  STARTTLS.
+
+  Your mail app does not use your Proton password. The bridge generates
+  its own local password for the mail app (shown by the bridge's "info"
+  command in the app), so the mail app never holds your real Proton
+  credentials.
+
+  How it works: the app is a small container runtime. The bridge
+  executable ships inside the app as a native library and is extracted
+  at install into the app's native library directory, the one place
+  Android allows an app to execute code from; a foreground service runs
+  it there with its home, config and cache redirected inside the app's
+  private storage. The interface is Material 3 styled, native, and
+  contains no WebView.
+
+  Honest limits, stated plainly: version 0.3 has NOT been tested on a
+  physical device yet. Version 0.2 failed on the developer's Pixel 10
+  (the runtime tried to execute the bridge from writable app storage,
+  which Android forbids); 0.3 is the fix for that, and its on-device
+  test is still outstanding. Security-key (FIDO) device sign-in is not
+  supported in this build -- the Android build carries a no-device FIDO
+  backend, so use a password and an authenticator code (TOTP) instead.
+  The bridge's credential keychain is file-backed inside the app's
+  private sandbox: the file that unlocks the bridge vault is held as
+  plaintext JSON in that sandbox, protected by Android's app-UID
+  isolation and file permissions only -- it is NOT an encrypted
+  keystore, and it does not protect against a rooted or compromised
+  phone. The app asks for no backup (allowBackup is off).
