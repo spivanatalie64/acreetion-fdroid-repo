@@ -55,7 +55,7 @@
 </style>
 </head>
 <body>
-<!-- applist-gen sig=b1bcda2b81fd69ab4de0ce64303f9956a29304423eb01865a6216e67ed4af80e pkgs=26 ts=1797595579000 -->
+<!-- applist-gen sig=8c4550f727a197ed21786986c1eb115906124d349ad19e34f3fd9959a5103706 pkgs=27 ts=1797603750000 -->
 <header>
   <div class="wrap">
     <p class="logo">AcreetionOS</p>
@@ -77,7 +77,7 @@
     <ol class="steps">
       <li>Install the F-Droid app if you don't have it (f-droid.org).</li>
       <li>Add the address above as a new repository.</li>
-      <li>Pull to refresh, then search "Acreetion" -- all 26 apps are there.</li>
+      <li>Pull to refresh, then search "Acreetion" -- all 27 apps are there.</li>
     </ol>
   </div>
 
@@ -187,6 +187,37 @@ in the description above.</p></details></div>
     <div class="card" data-pid="org.acreetionos.photos"><img class="appicon" src="/repo/icons/org.acreetionos.photos.7.png" alt="Acreetion Photos icon" loading="lazy"><h3>Acreetion Photos</h3><span class="ver">v1.6</span>
       <p>Personal photo gallery, part of the Acreetion suite</p>
       <p class="get"><a href="repo/org.acreetionos.photos_7.apk">Download the APK</a></p><details class="how"><summary>How it works</summary><p>Acreetion Photos replaces Google Photos. Your library lives on your own Immich server; Google Photos is an optional second source for importing pictures out.</p><p>How it works: the main library is Immich, the self-hosted photo server -- the app browses, searches and uploads to it using Immich&#x27;s own API, talking directly to the server you configure (photos go from the phone to your server, nowhere else). The Google side uses Google&#x27;s official Picker: you pick photos in Google&#x27;s own picker page, shown inside the app in a Mozilla Gecko browser view, and only the photos you picked are downloaded. Uploads to Google are one-way, of files you choose.</p><p>Sign-in details are kept in the app; Immich uses an API key from your Immich account.</p><p>New in 1.6: an on-device gallery. The Device tab reads the phone&#x27;s own photo and video library through MediaStore, grouped by album (bucket), with thumbnails. Videos play inside the app on a real playback surface with media controls. Share hands a photo or video to any app you pick, and Edit hands it to an editor app if one is installed (the app says so plainly when none is). The on-device library is read-only and never leaves the phone. Honest limits: the app does not back anything up in the background, and the Immich side still has no in-app editing. Proof level: emulator-proven with planted photos and videos in multiple albums (album listing, video surface, share chooser all exercised); on-phone acceptance is still owed.</p><p>Photos uses whichever provider you have chosen for photos in AcreetionServices, where a provider is a named entry with a kind, a server address, and a sign-in. The provider kind for photos is Immich, included as a deletable preset. You can delete a preset and point Photos at your own Immich server instead. Change the photos provider in AcreetionServices and Photos uses the new one. Photos keeps its own sign-in screen as a fallback and as the way to reach the Google Picker.</p><p>Your accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else&#x27;s server, and nothing routes through the developer&#x27;s accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android&#x27;s app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.</p></details></div>
+    <div class="card" data-pid="org.acreetionos.protonbridge"><span class="app-ph" aria-hidden="true">A</span><h3>Acreetion Proton Bridge</h3><span class="ver">v0.3</span>
+      <p>Proton Mail Bridge running on your phone -- local IMAP and SMTP for your mail app</p>
+      <p class="get"><a href="repo/org.acreetionos.protonbridge_0.3_3_c378940.apk">Download the APK</a></p><details class="how"><summary>How it works</summary><p>Acreetion Proton Bridge is the Proton Mail Bridge (upstream
+ProtonMail/proton-bridge, GPL-3.0-only) ported to Android. The bridge
+itself runs on your phone, inside this app&#x27;s own private sandbox --
+there is no server and nothing routes through anyone else&#x27;s computer.
+You sign in to your own Proton account in the app, and the bridge then
+offers your mail to a mail app on the same phone over local IMAP
+(127.0.0.1 port 1143) and SMTP (127.0.0.1 port 1025), both with
+STARTTLS.</p><p>Your mail app does not use your Proton password. The bridge generates
+its own local password for the mail app (shown by the bridge&#x27;s &quot;info&quot;
+command in the app), so the mail app never holds your real Proton
+credentials.</p><p>How it works: the app is a small container runtime. The bridge
+executable ships inside the app as a native library and is extracted
+at install into the app&#x27;s native library directory, the one place
+Android allows an app to execute code from; a foreground service runs
+it there with its home, config and cache redirected inside the app&#x27;s
+private storage. The interface is Material 3 styled, native, and
+contains no WebView.</p><p>Honest limits, stated plainly: version 0.3 has NOT been tested on a
+physical device yet. Version 0.2 failed on the developer&#x27;s Pixel 10
+(the runtime tried to execute the bridge from writable app storage,
+which Android forbids); 0.3 is the fix for that, and its on-device
+test is still outstanding. Security-key (FIDO) device sign-in is not
+supported in this build -- the Android build carries a no-device FIDO
+backend, so use a password and an authenticator code (TOTP) instead.
+The bridge&#x27;s credential keychain is file-backed inside the app&#x27;s
+private sandbox: the file that unlocks the bridge vault is held as
+plaintext JSON in that sandbox, protected by Android&#x27;s app-UID
+isolation and file permissions only -- it is NOT an encrypted
+keystore, and it does not protect against a rooted or compromised
+phone. The app asks for no backup (allowBackup is off).</p></details></div>
     <div class="card" data-pid="org.acreetionos.tty"><img class="appicon" src="/repo/icons/org.acreetionos.tty.3.png" alt="Acreetion TTY icon" loading="lazy"><h3>Acreetion TTY</h3><span class="ver">v1.2</span>
       <p>Terminal watcher for build logs, part of the Acreetion suite</p>
       <p class="get"><a href="repo/org.acreetionos.tty_3.apk">Download the APK</a></p><details class="how"><summary>How it works</summary><p>Acreetion TTY is a small terminal watcher. It lets you follow a live terminal session -- for example a build running in tmux on your own computer or server -- from the phone.</p><p>How it works: it connects to your machine over SSH (the encrypted protocol every Linux server speaks), with the host, user and password you enter. It lists your tmux windows, then re-reads the visible text of the pane you picked every couple of seconds and shows it in a plain monospace view. That is the whole trick: the session lives on your machine, and the phone just keeps asking what is on its screen.</p><p>Honest limits: it is a watcher, not a terminal -- you cannot type into the session or run commands from it. It uses password sign-in only, and it does not verify the server&#x27;s host key, so it is meant for your own machines on networks you trust.</p><p>Your accounts, your servers: every app in this repo is used with your own accounts and your own servers. Nothing is preconfigured with anyone else&#x27;s server, and nothing routes through the developer&#x27;s accounts or servers -- each app ships unconfigured or with public services (Google, Proton, YouTube) only, and you type in your own Nextcloud, Immich, CalDAV/CardDAV, XMPP, IRC, Mattermost, SSH, VNC or Postdrip server yourself. Honest limits: sign-ins are kept in unencrypted app-private storage (protected by Android&#x27;s app sandbox), and the AcreetionServices loopback relay (127.0.0.1) has no per-app authentication, so it trusts other apps on the same phone.</p></details></div>
