@@ -18,9 +18,12 @@ Description: |-
   portals' own web pages, the same pages you could open in a browser:
   athenapatient.com, central.mychart.org, followmyhealth.com, and
   stillwater-medical.org. You sign in to each portal yourself, inside
-  the app. The app never stores, logs, or autofills your portal
-  passwords, injects no scripts, and automates nothing against the
-  portals.
+  the app. Sign-in forms are filled by your Android password manager
+  (the system autofill provider you have selected, for example Proton
+  Pass), and passkeys go through Android's credential providers. The
+  app itself has no password vault and never sees, stores, or logs
+  your passwords or passkeys. It injects no scripts and automates
+  nothing against the portals.
 
   Downloads work: when a portal hands you a record, statement, or PDF
   download, the file is saved to the app's own downloads folder and the
@@ -31,9 +34,15 @@ Description: |-
   How it works: everything renders with GeckoView, Mozilla's browser
   engine bundled in the app -- never the Android system WebView. The app
   is about 96 MB because the Gecko engine is bundled in it. The app
-  itself adds no analytics, no trackers, and no accounts. Honest limits:
-  passkey sign-in inside the bundled Gecko engine is unproven (password,
-  SMS, voice, and authenticator-code sign-in are the expected flows);
+  itself adds no analytics, no trackers, and no accounts. New in 1.2:
+  a full-width interactive home list with search and per-portal
+  actions, a working in-portal toolbar (back, forward, reload, find in
+  page, share, text size, downloads), password-manager autofill via
+  the Android Autofill Framework, and passkey support compiled in
+  (the Gecko engine's FIDO dependency is included). Honest limits:
+  a real passkey sign-in can only be proven on the owner's own phone
+  with her own passkey (password, SMS, voice, and authenticator-code
+  sign-in are the expected flows);
   portal sign-ins are kept in the app's private storage, protected by
   Android's app sandbox; and the portals themselves decide their own
   session timeouts.
