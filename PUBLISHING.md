@@ -1,16 +1,74 @@
 # Publishing to this repo -- read this before you publish
 
-This repo is served by GitHub Pages (Fastly edge, `Cache-Control: max-age=600`)
-at https://fdroid.acreetionos.org/repo. The rules below exist because of a
+This repo is served by nginx on the US server (usiso) at
+https://fdroid.acreetionos.org/repo -- since 2026-12-11, at Natalie's
+direction, after GitHub Pages deployments started timing out (the Pages
+artifact was 1,400,220,151 bytes, over the 1 GB Pages limit). The server
+serves a git clone of the same GitHub repo
+(`spivanatalie64/acreetion-fdroid-repo`) at
+`/var/www/fdroid.acreetionos.org/site` (vhost
+`/etc/nginx/sites-available/fdroid.acreetionos.org`, wildcard cert);
+DNS is a CNAME to `us.iso.acreetionos.org`. GitHub remains the source of
+truth and the push target: after a publish push, update the server with
+`ssh usiso 'cd /var/www/fdroid.acreetionos.org/site && git pull'` and
+then run the Rule 4 edge check.
+
+## Git LFS -- launcher APKs over 100 MB (added 2026-12-19, Natalie's direction)
+
+GitHub rejects regular git blobs over 100 MB (GH001). Launcher builds
+since the GeckoView Feed landed are ~200 MB (1.22-generic:
+215,250,327 bytes), so launcher APKs are stored in Git LFS:
+
+- `.gitattributes` tracks `repo/org.acreetionos.launcher_*.apk` with
+  `filter=lfs diff=lfs merge=lfs -text`. Only files staged AFTER this
+  rule are LFS objects; older launcher APKs already in the repo remain
+  regular blobs (`git lfs fsck` notes them as "should have been a
+  pointer" -- that is expected, do not migrate history for it).
+- Every clone needs git-lfs installed and `git lfs install` run, and a
+  plain `git pull` is NOT enough: run `git lfs pull` after it, then
+  verify the served APK is the real file (size + sha256), never a
+  ~130-byte LFS pointer text file. This applies in particular to the
+  usiso serving clone above (git-lfs 3.7.0 lives in `~/.local/bin`
+  there; prepend it to PATH for pull commands).
+- The GitHub Pages fallback CANNOT serve LFS files (Pages would serve
+  the pointer text). If traffic is ever repointed to Pages, LFS-tracked
+  APKs break until they are materialised another way. The GitHub Pages deployment still exists
+but no longer receives traffic; it is the fallback (repoint the CNAME to
+`spivanatalie64.github.io` to revert). The rules below exist because of a
 real incident (2026-12-04, recorded at the bottom). They are not optional.
 
 ## Rule 1 -- APK filenames are versioned, always
 
-Every APK in `repo/` is named
+Every APK in `repo/` is named with its version in the filename, so a new
+version is always a new URL (see "Why" below). The exact form depends on
+when the release is published:
+
+**Releases published AFTER 2026-12-11** (Natalie's naming rule, 2026-12-11)
+are named
+
+```
+<packageId>_<versionName>_<versionCode>_<sourceCommitShort>.apk
+      e.g. org.acreetionos.tube_1.5_6_<commit>.apk
+```
+
+The `<sourceCommitShort>` is the short commit identifier of the source
+commit the APK was built from. That means the source must be committed
+**before** the release build runs: a source tree that is not a git repo
+yet gets committed first. Never invent a commit identifier -- if there is
+no commit, there is no release name yet, and the release waits until the
+source is committed.
+
+**Releases published on or before 2026-12-11 keep the old form**,
 
 ```
 <packageId>_<versionCode>.apk      e.g. org.acreetionos.launcher_8.apk
 ```
+
+Files already published under the old scheme keep their names: Natalie's
+2026-12-11 rule applies going forward only, and existing/live releases are
+NOT renamed. The new scheme extends the old one -- it adds the versionName
+and the source commit to the same unique-per-version filename -- it does
+not replace any of the protections below.
 
 `fdroid update` puts whatever filename it finds in `repo/` into the index,
 so the versioned name must be the file's name **before** `fdroid update`
@@ -91,10 +149,16 @@ nothing -- fix the index problem first, then re-run it.
    B9:DA:C1:88:FB:C9:09:5D:28:86:55:6A:FB:54:B1:4E:DF:77:EB:B3:2E:6C:63:D1:05:BD:6D:43:EB:79:25:A5).
 4. Sync `repo/` (+ any root docs) to the PC clone of this repo, review
    `git status`, commit, push (never force-push).
-5. Run `python3 verify-edge.py` until it passes against the live edge.
-6. Regenerate the app lists (Rule 5): `python3 gen-applist.py`, or
+5. Update the US server's serving clone:
+   `ssh usiso 'cd /var/www/fdroid.acreetionos.org/site && git pull'`
+   (added 2026-12-11 with the move off GitHub Pages).
+6. Run `python3 verify-edge.py` until it passes against the live edge.
+7. Regenerate the app lists (Rule 5): `python3 gen-applist.py`, or
    confirm with `python3 gen-applist.py --check` that both websites
-   already match the live index.
+   already match the live index. (Since 2026-12-11 the root page is
+   served from the US server clone, so after gen-applist's root-page
+   commit, repeat step 5's `git pull` on usiso before its live check
+   can pass.)
 
 ## Incident record -- 2026-12-04, "Hash not matching"
 
