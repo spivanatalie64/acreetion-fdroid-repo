@@ -1,0 +1,11 @@
+Categories:
+  - Multimedia
+License: Unknown
+Name: Acreetion Music
+Summary: The Acreetion Music service as an app -- GeckoView, no WebView, no trackers
+Description: |-
+  The Acreetion Music service (https://music.acreetionos.org/) as a standalone Android app. Music is Acreetion's own music server (Navidrome, on Acreetion's server): stream the library you put there, with your own account.
+
+  How it works: the service's web page is rendered with GeckoView 161, Mozilla's browser engine bundled inside the app -- never the Android system WebView. One full-screen session with its own storage partition for this service, tracking protection on, hardware back walks the web history before exiting, and an honest error screen (naming the service, with retry) when the service is unreachable. File downloads are stubbed with an on-screen explanation rather than failing silently.
+  
+  No trackers, no analytics, no accounts of the developer's: you sign in with your own account on the service itself. The app is about 97 MB because the GeckoView engine is bundled in it.

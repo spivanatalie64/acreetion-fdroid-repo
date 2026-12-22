@@ -1,0 +1,11 @@
+Categories:
+  - Internet
+License: Unknown
+Name: Acreetion Chat
+Summary: The Acreetion Chat service as an app -- GeckoView, no WebView, no trackers
+Description: |-
+  The Acreetion Chat service (https://chat.acreetionos.org/) as a standalone Android app. Chat is the Element web client for Acreetion's own Matrix server -- sign in with your Matrix account. Camera and microphone are requested at runtime only when a page asks for them, mid-call.
+
+  How it works: the service's web page is rendered with GeckoView 161, Mozilla's browser engine bundled inside the app -- never the Android system WebView. One full-screen session with its own storage partition for this service, tracking protection on, hardware back walks the web history before exiting, and an honest error screen (naming the service, with retry) when the service is unreachable. File downloads are stubbed with an on-screen explanation rather than failing silently.
+  
+  No trackers, no analytics, no accounts of the developer's: you sign in with your own account on the service itself. The app is about 97 MB because the GeckoView engine is bundled in it.

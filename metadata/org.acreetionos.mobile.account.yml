@@ -1,0 +1,11 @@
+Categories:
+  - Internet
+License: Unknown
+Name: Acreetion Account
+Summary: The Acreetion Account service as an app -- GeckoView, no WebView, no trackers
+Description: |-
+  The Acreetion Account page (https://account.acreetionos.org/) as a standalone Android app. The front door that explains the Acreetion sign-ins honestly: your Nextcloud login is your account for the cloud services, some services have their own sign-ins, there is no single sign-on, and self-service sign-up is not open -- accounts are provisioned by the Acreetion team.
+
+  How it works: the service's web page is rendered with GeckoView 161, Mozilla's browser engine bundled inside the app -- never the Android system WebView. One full-screen session with its own storage partition for this service, tracking protection on, hardware back walks the web history before exiting, and an honest error screen (naming the service, with retry) when the service is unreachable. File downloads are stubbed with an on-screen explanation rather than failing silently.
+  
+  No trackers, no analytics, no accounts of the developer's: you sign in with your own account on the service itself. The app is about 97 MB because the GeckoView engine is bundled in it.
