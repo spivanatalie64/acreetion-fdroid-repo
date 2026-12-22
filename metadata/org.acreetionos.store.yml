@@ -1,0 +1,15 @@
+Categories:
+  - Internet
+License: GPL-3.0-or-later
+Name: Acreetion Store
+Summary: The Acreetion app store -- an F-Droid client with the Acreetion repo and 15 repos preconfigured
+Description: |-
+  Acreetion Store is the AcreetionOS app store: a fork of the F-Droid client (GPL-3.0-or-later) rebranded around the Acreetion repo, with the same browsing, search and update behaviour as upstream.
+
+  Fresh installs come preconfigured with 15 repositories, every one's signing fingerprint verified against its live index before this release shipped: the Acreetion repo first and enabled by default, the main F-Droid repo, F-Droid Archive (disabled, as upstream leaves it), Guardian Project, IzzyOnDroid, microG, NewPipe, Bitwarden, Molly, FUTO, KDE, Collabora Office, Nanolx, Cryptomator and Breezy Weather. Any of them can be disabled or removed in Settings, and your own repos can be added, exactly as in any F-Droid client.
+
+  Version 1.2 gives the store its own icon -- an emerald Acreetion shopping bag on near-black -- as the one and only app icon: the stock icon picker is gone, and the same icon is the in-app and About-screen branding. Installs go through Android's standard session installer; there is no privileged extension and none is claimed. Upstream's panic button feature is kept, including its calculator disguise icon, which exists only as that emergency disguise -- it is not an icon option.
+
+  Your accounts, your servers: the store ships with public repositories only (listed above), and nothing routes through the developer's accounts. Repositories you add yourself are yours alone.
+CurrentVersion: 1.2
+CurrentVersionCode: 102
